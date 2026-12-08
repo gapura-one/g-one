@@ -1958,6 +1958,52 @@ body{background:#F7F8FA!important}
 #detail>.acts .btn[data-act=toverif]{flex-basis:100%}
 #detail>.btn.full,#detail button.full{white-space:normal;line-height:1.35;padding:10px 14px}
 #detail{padding-bottom:70px}
+/* ===== Koordinasi: Chat + Email ===== */
+.mailp .mbody{flex:1;display:flex;min-height:0}
+.mailp .emw{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.mailp .chatp{display:none}
+.mailp.duo.cv-split{width:min(1280px,calc(100vw - 32px))}
+.mailp.duo.cv-split .chatp{display:flex;width:42%;min-width:340px;border-right:1px solid var(--line)}
+.mailp.duo.cv-chat .chatp{display:flex;flex:1}.mailp.duo.cv-chat .emw{display:none}
+.mailp.duo.cv-email .chatp{display:none}
+.chatp{flex-direction:column;min-height:0;background:#EFEAE2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:16px 16px;position:relative}
+.cvsw{display:inline-flex;background:rgba(255,255,255,.12);border-radius:8px;padding:2px;gap:2px;margin-left:auto}
+.cvsw button{background:none;border:0;color:#DCE6F5;font:600 12px var(--ui-font,inherit);padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.cvsw button.on{background:#fff;color:var(--navy-dk,#0B2545)}
+.cvsw button i{font-style:normal;background:#22C55E;color:#fff;border-radius:9px;padding:0 6px;margin-left:3px;font-size:10.5px}
+.mailp.duo .mh #mailT{flex:0 1 auto;min-width:0;overflow:hidden}
+.chh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F7F8FA;border-bottom:1px solid #E5E7EB}
+.chn{flex:1;min-width:0;display:flex;flex-direction:column}.chn b{font-size:14px;color:#111827}.chn small{font-size:11.5px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chic{width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer;font-size:16px}
+.chic:hover{background:#E8F5EC}
+.cha{flex:none;width:30px;height:30px;border-radius:50%;background:hsl(var(--hh) 45% 88%);color:hsl(var(--hh) 40% 30%);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px}
+.cha.lg{width:38px;height:38px;font-size:13px}
+.chl{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.chday{text-align:center;margin:8px 0}.chday span{background:#fff;color:#54656F;font-size:11px;padding:4px 10px;border-radius:7px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.chsys{text-align:center;margin:6px 0}.chsys span{background:#FFF6D6;color:#6B5B1E;font-size:11.5px;padding:4px 10px;border-radius:7px}
+.chm{display:flex;align-items:flex-end;gap:6px;max-width:82%}.chm.me{align-self:flex-end;flex-direction:row-reverse}
+.chb{background:#fff;border-radius:10px 10px 10px 3px;padding:6px 9px 4px;box-shadow:0 1px 1px rgba(0,0,0,.08);min-width:80px}
+.chm.me .chb{background:#D9FDD3;border-radius:10px 10px 3px 10px}
+.chb b{display:block;font-size:12px;margin-bottom:2px}.chb b small{font-weight:500;color:#8696A0}
+.cht{font-size:13.5px;line-height:1.4;color:#111B21;overflow-wrap:anywhere}
+.chtm{display:block;text-align:right;font-size:10.5px;color:#667781;margin-top:2px}.chtm i{font-style:normal;color:#8696A0}.chtm i.rd{color:#34B7F1}
+.chempty{margin:auto;text-align:center;color:#54656F;font-size:12.5px;background:#fff;padding:12px 16px;border-radius:10px;max-width:300px;line-height:1.5}
+.chi{display:flex;align-items:flex-end;gap:8px;padding:8px 10px;background:#F0F2F5}
+.chi textarea{flex:1;border:0;border-radius:20px;padding:9px 14px;font:inherit;font-size:13.5px;resize:none;outline:none;max-height:120px;background:#fff}
+.chsend{width:40px;height:40px;border-radius:50%;border:0;background:#16A34A;color:#fff;font-size:16px;cursor:pointer;flex:none}
+.chcall{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,#0B2545,#13315C);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 20px 28px}
+.chcall.video{background:#111827}
+.ccv{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;justify-content:center;position:relative;width:100%}
+.ccav{width:96px;height:96px;border-radius:50%;background:hsl(var(--hh) 45% 88%);color:hsl(var(--hh) 40% 30%);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;position:relative}
+.ccav i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:ccRing 1.8s ease-out infinite}.ccav i+i{animation-delay:.9s}
+@keyframes ccRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.ccv b{font-size:18px;margin-top:8px}.ccv span{font-size:13px;color:#C7D2E3}
+.ccself{position:absolute;top:0;right:0;width:96px;height:128px;border-radius:10px;background:#374151;color:#9CA3AF;font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center}
+.ccb{display:flex;gap:18px}.ccb button{width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
+.ccb button.on{background:#fff;color:#111}.ccb button.end{background:#DC2626}
+@media(max-width:899px){.mailp.duo.cv-split .chatp{width:auto;min-width:0;flex:1;border:0}.mailp.duo.cv-split .emw{display:none}}
+.mailp.duo .mh{flex-wrap:wrap}
+@media(max-width:899px){.mailp.duo .mh #mailT{flex:1 1 100%;order:0}.cvsw{order:1;flex:1;margin:4px 0 0}.cvsw button{flex:1}.mailp.duo .mh>button{order:2;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -7381,6 +7427,68 @@ function regFix(root){if(!root)return;const skip=n=>{for(let e=n.parentElement;e
   .observe(document.body,{childList:true,subtree:true,characterData:true});regFix(document.body);})();
 document.addEventListener("mouseover",e=>{const t=e.target&&e.target.closest&&e.target.closest("[title*='GONE-']");if(t)t.title=t.title.replace(RGX,x=>regNo(x));},{passive:true});
 hay=(o=>function(p){const h=o.apply(this,arguments);return Array.isArray(h)?[...h,regNo(p.id)]:(h+" "+regNo(p.id)).toLowerCase();})(hay);
+/* ===================== Koordinasi: Chat (seperti WhatsApp, + telepon/video) berdampingan dengan Email ===================== */
+const CHV={v:null,pid:null,call:null};
+const chWide=()=>innerWidth>=900;
+function chView(){if(!CHV.v)CHV.v=chWide()?"split":"chat";if(CHV.v==="split"&&!chWide())CHV.v="chat";return CHV.v;}
+function chSide(p){return ME()===origP(p)||(!isPPJA()&&T()!=="sa"&&ACC.cab===p.cab)?"cab":"ppja";}
+function chPeer(p){return chSide(p)==="cab"?`PPJA ${p.unit}`:p.cab==="KPS"?"Kantor Pusat":`Cabang ${p.cab}`;}
+function chSeed(p){if(p.chat)return;p.chat=[];if(p.id!=="GONE-2026-0140")return;const b=new Date(p.tKirim||p.tBuat||Date.now());
+ const at=(d,h,m)=>{const t=new Date(b);t.setDate(t.getDate()+d);t.setHours(h,m,0,0);return t;};
+ p.chat=[{id:"c1",t:at(1,9,12),acc:"cab-SUB",who:"MULYADI",role:"Admin Cabang SUB",txt:"Selamat pagi, quotation vendor untuk repair kopling BTT sudah kami lampirkan di berkas ya.",rb:["adm-OT"]},
+  {id:"c2",t:at(1,9,40),acc:"adm-OT",who:TEAM.OT[0],role:"Admin PPJA OT",txt:"Pagi, sudah kami terima. Untuk foto kerusakan GPU07 mohon dikirim yang lebih jelas bagian koplingnya.",rb:["cab-SUB"]},
+  {id:"c3",t:at(1,10,5),acc:"cab-SUB",who:"MULYADI",role:"Admin Cabang SUB",txt:"Siap, siang ini kami update lewat menu Update Lampiran.",rb:["adm-OT"]}];}
+function chUnread(p){if(!p||!p.chat||!ACC)return 0;return p.chat.filter(m=>!m.sys&&m.acc!==ACC.id&&!(m.rb||[]).includes(ACC.id)).length;}
+function chMarkRead(p){let ch=false;(p.chat||[]).forEach(m=>{if(m.acc!==ACC.id){m.rb=m.rb||[];if(!m.rb.includes(ACC.id)){m.rb.push(ACC.id);ch=true;}}});return ch;}
+const chIni=s=>String(s||"?").split(/[\s—-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const chHue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h;};
+function chList(p){let last="",h="";(p.chat||[]).forEach(m=>{const d=tglS(m.t);if(d!==last){last=d;h+=`<div class="chday"><span>${d}</span></div>`;}
+  if(m.sys){h+=`<div class="chsys"><span>${esc(m.txt)} · ${jam(m.t)}</span></div>`;return;}
+  const me=m.acc===ACC.id,rd=me&&(m.rb||[]).length>0;
+  h+=`<div class="chm ${me?"me":""}">${me?"":`<span class="cha" style="--hh:${chHue(m.who)}">${chIni(m.who)}</span>`}<div class="chb">${me?"":`<b style="color:hsl(${chHue(m.who)} 45% 38%)">${esc(m.who)}<small> · ${esc(m.role||"")}</small></b>`}<div class="cht">${esc(m.txt).replace(/\n/g,"<br>")}</div><span class="chtm">${jam(m.t)}${me?` <i class="${rd?"rd":""}">✓✓</i>`:""}</span></div></div>`;});
+ return h||`<div class="chempty">💬 Belum ada percakapan. Mulai chat dengan ${esc(chPeer(p))} — singkat & cepat, untuk hal formal tetap gunakan email.</div>`;}
+function chCallHtml(p){const c=CHV.call;if(!c||c.pid!==p.id)return "";const s=c.t0?Math.floor((Date.now()-c.t0)/1000):0,mm=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+ return `<div class="chcall ${c.kind}"><div class="ccv">${c.kind==="video"?`<div class="ccself">Kamera Anda</div>`:""}<div class="ccav" style="--hh:${chHue(chPeer(p))}">${chIni(chPeer(p))}${c.t0?"":`<i></i><i></i>`}</div>
+  <b>${esc(chPeer(p))}</b><span>${c.t0?(c.kind==="video"?"Panggilan video · ":"Panggilan suara · ")+mm:(c.kind==="video"?"Memanggil video…":"Memanggil…")}</span></div>
+  <div class="ccb"><button class="${c.mute?"on":""}" data-act="chMute" title="Bisukan">${c.mute?"🔇":"🎙"}</button>${c.kind==="video"?`<button class="${c.cam?"on":""}" data-act="chCam" title="Kamera">${c.cam?"🚫":"📷"}</button>`:""}<button class="end" data-act="chEnd" title="Akhiri">📵</button></div></div>`;}
+function chRender(full){const P=document.getElementById("chatP");if(!P)return;const p=MAIL.mode==="thread"&&byId(MAIL.id);if(!p){P.innerHTML="";return;}chSeed(p);
+ const vis=chView()!=="email";if(vis&&$("#mailp").classList.contains("on")&&chMarkRead(p)){try{syPush();}catch(_){}}
+ if(full||CHV.pid!==p.id||CHV.acc!==ACC.id||!P.querySelector(".chl")){CHV.pid=p.id;CHV.acc=ACC.id;const can=canOpenThread(p);
+  P.innerHTML=`<div class="chh"><span class="cha lg" style="--hh:${chHue(chPeer(p))}">${chIni(chPeer(p))}</span><div class="chn"><b>${esc(chPeer(p))}</b><small>Grup chat ${esc(regNo(p.id))} · ${p.cab==="KPS"?"KPS":"Cabang "+p.cab} ⇄ PPJA ${p.unit}</small></div>
+   <button class="chic" data-act="chCall" data-k="voice" title="Telepon">📞</button><button class="chic" data-act="chCall" data-k="video" title="Panggilan video">🎥</button></div>
+   <div class="chl"></div><div class="chcw"></div>
+   ${can?`<div class="chi"><textarea id="chatIn" rows="1" placeholder="Ketik pesan" data-id="${p.id}"></textarea><button class="chsend" data-act="chSend" data-id="${p.id}" title="Kirim">➤</button></div>`:`<div class="chi mut" style="justify-content:center;font-size:12px">Anda hanya dapat membaca percakapan ini.</div>`}`;}
+ const L=P.querySelector(".chl"),atB=L.scrollHeight-L.scrollTop-L.clientHeight<60;L.innerHTML=chList(p);if(atB||full)L.scrollTop=L.scrollHeight;
+ P.querySelector(".chcw").innerHTML=chCallHtml(p);chSw();}
+function chSw(){const m=$("#mailp");if(!m)return;const th=MAIL.mode==="thread"&&!!byId(MAIL.id),v=chView();
+ m.classList.toggle("duo",th);["split","chat","email"].forEach(k=>m.classList.toggle("cv-"+k,th&&v===k));
+ const s=document.getElementById("cvsw");if(!s)return;s.style.display=th?"":"none";if(!th)return;const p=byId(MAIL.id),n=chUnread(p);
+ s.innerHTML=`<button class="${v==="chat"?"on":""}" data-act="cvSet" data-v="chat">💬 Chat${n&&v==="email"?` <i>${n}</i>`:""}</button>${chWide()?`<button class="${v==="split"?"on":""}" data-act="cvSet" data-v="split">▥ Chat + Email</button>`:""}<button class="${v==="email"?"on":""}" data-act="cvSet" data-v="email">✉ Email</button>`;}
+(()=>{const m=$("#mailp"),B=$("#mailB"),F=$("#mailF");if(!m||!B||document.getElementById("chatP"))return;const wr=document.createElement("div");wr.className="mbody";const em=document.createElement("div");em.className="emw";
+ B.parentNode.insertBefore(wr,B);em.appendChild(B);em.appendChild(F);const cp=document.createElement("div");cp.id="chatP";cp.className="chatp";wr.appendChild(cp);wr.appendChild(em);
+ const h=m.querySelector(".mh"),sw=document.createElement("span");sw.id="cvsw";sw.className="cvsw";sw.style.display="none";const ib=h.querySelector("[data-act=inbox]");h.insertBefore(sw,ib);})();
+renderMail=(o=>function(){const r=o.apply(this,arguments);try{if(MAIL.mode==="thread"){const s=document.querySelector("#mailT small");chRender(false);}else chSw();}catch(e){console.warn(e);}return r;})(renderMail);
+function chSendNow(p){const t=document.getElementById("chatIn");if(!t)return;const x=t.value.trim();if(!x)return;p.chat=p.chat||[];
+ p.chat.push({id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:new Date(),acc:ACC.id,who:ACC.nama,role:RT[T()]+(ACC.unit?" "+ACC.unit:ACC.cab?" "+ACC.cab:""),txt:x,rb:[]});
+ t.value="";t.style.height="";chRender(false);const L=document.querySelector("#chatP .chl");if(L)L.scrollTop=L.scrollHeight;try{syPush();}catch(_){}t.focus();}
+function chEndCall(p){const c=CHV.call;if(!c)return;clearInterval(c.iv);clearTimeout(c.to);const s=c.t0?Math.floor((Date.now()-c.t0)/1000):0;CHV.call=null;
+ const q=byId(c.pid);if(q){q.chat=q.chat||[];q.chat.push({id:"s"+Date.now().toString(36),t:new Date(),acc:ACC.id,sys:true,txt:s?`${c.kind==="video"?"🎥 Panggilan video":"📞 Panggilan suara"} ${ACC.nama} ⇄ ${chPeer(q)} · ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`:`${c.kind==="video"?"🎥":"📞"} Panggilan ke ${chPeer(q)} dibatalkan`});try{syPush();}catch(_){}}
+ chRender(false);}
+onAct8=(o=>function(act,a){const p=MAIL.id&&byId(MAIL.id);
+ switch(act){
+ case "cvSet":CHV.v=a.dataset.v;chRender(true);if(CHV.v!=="chat")renderMail();return true;
+ case "chSend":if(p)chSendNow(p);return true;
+ case "chCall":{if(!p)return true;if(CHV.call)chEndCall(p);const c=CHV.call={pid:p.id,kind:a.dataset.k,t0:0,mute:false,cam:false};chRender(false);
+  c.to=setTimeout(()=>{if(CHV.call!==c)return;c.t0=Date.now();c.iv=setInterval(()=>{if(CHV.call!==c){clearInterval(c.iv);return;}const w=document.querySelector("#chatP .chcw");if(w&&byId(c.pid))w.innerHTML=chCallHtml(byId(c.pid));},1000);chRender(false);},2200);return true;}
+ case "chMute":if(CHV.call){CHV.call.mute=!CHV.call.mute;chRender(false);}return true;
+ case "chCam":if(CHV.call){CHV.call.cam=!CHV.call.cam;chRender(false);}return true;
+ case "chEnd":if(p)chEndCall(p);return true;}
+ return o.apply(this,arguments);})(onAct8);
+document.addEventListener("keydown",e=>{const t=e.target;if(t&&t.id==="chatIn"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();const p=byId(t.dataset.id);if(p)chSendNow(p);}});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="chatIn"){t.style.height="";t.style.height=Math.min(120,t.scrollHeight)+"px";}});
+syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r&&$("#mailp").classList.contains("on")&&MAIL.mode==="thread")chRender(false);}catch(_){}return r;})(syApply);
+addEventListener("resize",()=>{if($("#mailp")&&$("#mailp").classList.contains("duo"))chSw();});
+closeMail=(o=>function(){if(CHV.call){const p=byId(CHV.call.pid);if(p)chEndCall(p);}return o.apply(this,arguments);})(closeMail);
 
 </script>
 </body>
