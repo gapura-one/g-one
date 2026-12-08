@@ -2053,6 +2053,29 @@ body{background:#F7F8FA!important}
 #chToast .x{border:0;background:none;color:#94A3B8;cursor:pointer;font-size:14px;align-self:flex-start}
 #chToast .cha{width:40px;height:40px}
 #chToast .cha{display:flex!important;max-width:none!important;white-space:normal;color:hsl(var(--hh) 40% 30%);font-size:13px}
+/* daftar email ringkas */
+.mrc.mr2{display:grid!important;grid-template-columns:1fr auto;row-gap:2px;align-items:center}
+.mr2 .r1,.mr2 .r2,.mr2 .r3,.mr2 .r4{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-width:0}
+.mr2 .who{flex:1;min-width:0;font-size:13.5px;color:#0F172A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrw:not(.unr) .mr2 .who{font-weight:600;color:#334155}
+.mr2 .tm{position:static!important;font-size:11.5px;color:#64748B;white-space:nowrap}
+.mrw.unr .mr2 .tm{color:#16A34A;font-weight:700}
+.mr2 .sj{flex:1;min-width:0;font-size:13px;color:#1E293B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrw.unr .mr2 .sj{font-weight:700}
+.mr2 .cnt{font-style:normal;font-size:10.5px;font-weight:700;color:#475569;background:#E2E8F0;border-radius:9px;padding:0 6px}
+.mr2 .r3{font-size:12.5px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+.mr2 .r4{margin-top:4px}
+.mr2 .rg{font-size:11px;color:#94A3B8}
+.mr2 .sl2{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;background:#F1F5F9;color:#475569}
+.mr2 .sl2.s-r{background:#FEF2F2;color:#B91C1C}.mr2 .sl2.s-a{background:#FFFBEB;color:#B45309}.mr2 .sl2.s-g{background:#F0FDF4;color:#15803D}.mr2 .sl2.s-n,.mr2 .sl2.s-b{background:#EFF6FF;color:#1D4ED8}
+/* lonceng: chat masuk */
+.nh.nchat{color:#15803D}
+.ni.nchi{display:flex!important;align-items:center;gap:10px;text-align:left}
+.nchi .cha{width:34px;height:34px;font-size:12px}
+.nchi .nct{display:flex;flex-direction:column;min-width:0}.nchi .nct b{font-size:12.5px}.nchi .nct b i{font-style:normal;background:#22C55E;color:#fff;border-radius:9px;padding:0 6px;font-size:10.5px;margin-left:4px}
+.nchi .nct span{font-size:12px;color:#64748B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mr2 .sl2.s-x{background:#FEF2F2;color:#B91C1C}.mr2 .sl2.s-warn{background:#FFFBEB;color:#B45309}.mr2 .sl2.s-ok,.mr2 .sl2.s-done{background:#F0FDF4;color:#15803D}.mr2 .sl2.s-draft{background:#F1F5F9;color:#475569}
+.mr2 .sl2.s-late{background:#FEF2F2;color:#B91C1C}
 </style>
 </head>
 <body>
@@ -5963,8 +5986,10 @@ function mailRows(){
  if(!L.length)return `<div class="empty">${q?"Tidak ada email yang cocok dengan “"+esc(MAIL.q)+"”.":f==="trash"?"Sampah kosong.":f==="unread"?"Semua email sudah dibaca.":"Belum ada email koordinasi."}</div>`;
  return L.map(p=>{const v=visMsgs(p,me),m=v[v.length-1],u=unreadMsgs(p,me).length,sl=slaInfo(p);
   return `<div class="mrw ${u?"unr":""}">${f==="trash"?`<span class="env">${TRASH_I}</span>`:`<button class="env" data-act="toggleRead" data-id="${p.id}" title="${u?"Tandai sudah dibaca":"Tandai belum dibaca"}">${u?ENV_C:ENV_O}</button>`}
-  <button class="mrc" data-act="thread" data-id="${p.id}"><span class="s">${p.id} · ${pshort(origP(p))} ⇄ PPJA ${p.unit} · ${v.length} email${u?` · <b class="nw">${u} belum dibaca</b>`:""}</span><span class="tm">${tglS(m.t)} ${jam(m.t)}</span>
-  <b>${m.sched&&!m.dlv?"⏰ ":""}${esc(m.subj)}</b><span class="sn">${m.rc?`↶ ${esc(m.who)}: email ditarik kembali (recall) ${tglS(m.rc)} ${jam(m.rc)}`:`${esc(m.who)}: ${esc(html2txt(m.html).replace(/\s+/g," ").slice(0,95))}`}</span><span class="sla s-${sl.c}">⏱ ${sl.t}</span></button>
+  <button class="mrc mr2" data-act="thread" data-id="${p.id}"><span class="r1"><b class="who">${esc(mailWho(m))}</b><span class="tm">${mailWhen(m.t)}</span></span>
+  <span class="r2"><span class="sj">${m.sched&&!m.dlv?"⏰ ":""}${esc(mailSubj(m.subj))}</span>${v.length>1?`<i class="cnt" title="${v.length} email dalam percakapan">${v.length}</i>`:""}</span>
+  <span class="r3">${m.rc?"↶ Email ditarik kembali oleh pengirim":esc(mailSnip(m.html))}</span>
+  <span class="r4"><span class="rg">${esc(regNo(p.id))}</span><span class="sl2 s-${sl.c}">${esc(mailSla(sl))}</span></span></button>
   ${f==="trash"?`<button class="trs" data-act="untrash" data-id="${p.id}" title="Pulihkan ke kotak masuk">↩</button>`:`<button class="trs" data-act="trash" data-id="${p.id}" title="Hapus dari daftar (riwayat tetap tersimpan)">${TRASH_I}</button>`}</div>`;}).join("");
 }
 function msgCard(p,m,me){
@@ -7615,6 +7640,18 @@ onAct8=(o=>function(act,a){if(act==="chToastX"){const e=document.getElementById(
  return o.apply(this,arguments);})(onAct8);
 syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r){chNotify();chBadge();}}catch(_){}return r;})(syApply);
 login=(o=>function(){const r=o.apply(this,arguments);try{chSeed();CHV.seen=null;setTimeout(()=>{chNotify();chBadge();const inc=chIncoming();if(inc.length){CHV.seen=new Set();chNotify();}},900);}catch(_){}return r;})(login);
+/* ===== daftar email ringkas ===== */
+function mailWho(m){const w=String(m.who||"");const p=w.split(" — ");return p.length>1?p[1]+" · "+p[0]:w.replace(/^EXECUTIVE GENERAL MANAGER/,"EGM").replace(/^GENERAL MANAGER/,"GM").replace(/^MANAGER OF FINANCE/,"MK");}
+function mailWhen(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return jam(d);const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return "Kemarin";return d.getDate()+" "+["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"][d.getMonth()]+(d.getFullYear()!==n.getFullYear()?" "+d.getFullYear():"");}
+function mailSubj(s){s=String(s||"").replace(/\s*[—-]+\s*(G-ONE\/\S+|GONE-\d{4}-\d{4}(-B)?)\s*$/,"").replace(/^(RE|FW|FWD):\s*/i,m=>m.toUpperCase()==="RE: "?"Re: ":"Fw: ");return s.replace(/[A-Z][A-Z]+/g,w=>w.length<=3&&/^(PPJA|UST|EE|ND|SDM|HC|OT|OP|UL|KF|KC|HM|GSE|BTT|GPU|SPP|PPA)$/.test(w)?w:w[0]+w.slice(1).toLowerCase()).replace(/\b(Ppja|Sdm|Gse|Ee|Nd|Ust|Spp|Ppa)\b/g,x=>x.toUpperCase());}
+function mailSnip(h){return html2txt(h).replace(/\s+/g," ").replace(/^(dengan hormat|yth\.?[^,]*)[,.]?\s*/i,"").trim().slice(0,110);}
+function mailSla(sl){const t=String(sl&&sl.t||"");if(/selesai|dirilis|terbit/i.test(t))return "✓ Selesai";if(/lewat/i.test(t))return "⏱ Lewat batas";if(/^Approval nota dinas/i.test(t))return "Approval nota dinas";if(/dikembalikan/i.test(t))return "↩ Dikembalikan";if(/^Ditolak/i.test(t))return "Ditolak";if(/^Dibatalkan/i.test(t))return "Dibatalkan";if(/^Draf/i.test(t))return "Draf revisi";const m=t.match(/sisa\s+(\d+)\s+(hari kerja|hari|jam)/i);if(m)return "⏱ Sisa "+m[1]+" "+(m[2].toLowerCase()==="jam"?"jam":"hr");return t.replace(/^[^:]*:\s*/,"");}
+/* ===== chat masuk juga di lonceng notifikasi ===== */
+renderBell=(o=>function(){const r=o.apply(this,arguments);try{const c=chUnreadAll();if(c){const b=$("#bell"),n=$("#bellN"),cur=+(n.textContent||0);n.textContent=cur+c;b.classList.add("has");}}catch(_){}return r;})(renderBell);
+renderNP=(o=>function(){const r=o.apply(this,arguments);try{const el=$("#npanel");if(!el.classList.contains("on")&&!NOTIF.open)return r;const cv=chConvs().filter(c=>c.un);
+ const h=`<div class="nh nchat">💬 Chat masuk (${cv.reduce((a,c)=>a+c.un,0)})</div>${cv.length?cv.map(c=>{const a=chAcc(c.peer);return `<button class="ni nchi" data-act="chToastOpen" data-a="${esc(c.peer)}">${chAv(a)}<span class="nct"><b>${esc(a?a.nama:c.peer)} <i>${c.un}</i></b><span>${esc(chPrev(c.last,myN()).slice(0,80))}</span></span></button>`;}).join(""):`<div class="mut" style="padding:4px">Tidak ada chat baru.</div>`}`;
+ const t=el.querySelector(".nt");if(t)t.insertAdjacentHTML("afterend",h);}catch(_){}return r;})(renderNP);
+syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r){renderBell();if(NOTIF.open)renderNP();}}catch(_){}return r;})(syApply);
 
 </script>
 </body>
