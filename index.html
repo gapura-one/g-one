@@ -2046,6 +2046,13 @@ body{background:#F7F8FA!important}
 .chvw{position:relative;flex:1;display:flex;align-items:center;gap:2px;height:22px}.chvw b{flex:1;background:#A7B4BD;border-radius:2px}
 .chvw i{position:absolute;left:0;top:0;bottom:0;background:rgba(22,163,74,.25);border-radius:3px;transition:width .1s linear}
 .chvn small{font-size:11px;color:#667781}
+#chToast{position:fixed;right:24px;top:84px;z-index:400;display:flex;align-items:center;gap:4px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.22);border:1px solid #E5E7EB;padding:8px;max-width:360px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+#chToast.on{transform:none;opacity:1;pointer-events:auto}
+#chToast>button:first-child{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;cursor:pointer;font:inherit;padding:4px 6px;min-width:0}
+#chToast b{display:block;font-size:13px;color:#111B21}#chToast b small{color:#16A34A;font-weight:600}#chToast span{display:block;font-size:12.5px;color:#54656F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:250px}
+#chToast .x{border:0;background:none;color:#94A3B8;cursor:pointer;font-size:14px;align-self:flex-start}
+#chToast .cha{width:40px;height:40px}
+#chToast .cha{display:flex!important;max-width:none!important;white-space:normal;color:hsl(var(--hh) 40% 30%);font-size:13px}
 </style>
 </head>
 <body>
@@ -7471,12 +7478,16 @@ document.addEventListener("mouseover",e=>{const t=e.target&&e.target.closest&&e.
 hay=(o=>function(p){const h=o.apply(this,arguments);return Array.isArray(h)?[...h,regNo(p.id)]:(h+" "+regNo(p.id)).toLowerCase();})(hay);
 /* ===================== Koordinasi: Chat seperti WhatsApp (daftar chat, tombol + kontak baru, dokumen/foto/VN, tautan pengajuan → kronologis) ===================== */
 let DMS={};
-SYST.DMS=[()=>DMS,v=>{if(!v)return;Object.keys(v).forEach(k=>{const L=DMS[k]||(DMS[k]=[]),ids=new Map(L.map(m=>[m.id,m]));(v[k]||[]).forEach(m=>{const o=ids.get(m.id);if(!o){L.push(m);ids.set(m.id,m);}else{o.rb=[...new Set([...(o.rb||[]),...(m.rb||[])])];}});L.sort((x,y)=>new Date(x.t)-new Date(y.t));});}];
+SYST.DMS=[()=>DMS,v=>{if(!v)return;Object.keys(v).forEach(k=>{const L=DMS[k]||(DMS[k]=[]),ids=new Map(L.map(m=>[m.id,m]));(v[k]||[]).forEach(m=>{const o=ids.get(m.id);if(!o){L.push(m);ids.set(m.id,m);}else{o.rb=[...new Set([...(o.rb||[]),...(m.rb||[])])];}});L.sort((x,y)=>new Date(x.t)-new Date(y.t));});chNorm();}];
 const CHV={v:null,peer:null,q:"",pick:false,call:null,acc:null,pid:{},att:false,rec:null};
 const chWide=()=>innerWidth>=900;
 function chView(){if(!CHV.v)CHV.v=chWide()?"split":"chat";if(CHV.v==="split"&&!chWide())CHV.v="chat";return CHV.v;}
-const chKey=(a,b)=>[a,b].sort().join("|");
-const chAcc=id=>ACCS.find(a=>a.id===id);
+/* identitas chat = orang (nama), sehingga satu orang dengan beberapa akun (mis. NADIA YUANITA: Budgeting & Reviewer KC) memakai percakapan yang sama */
+const chAcc=id=>ACCS.find(a=>a.id===id)||ACCS.find(a=>a.nama===id);
+const pk=id=>{const a=ACCS.find(x=>x.id===id);return a?a.nama:id;};
+const myN=()=>ACC?ACC.nama:"";
+const chKey=(a,b)=>[pk(a),pk(b)].sort().join("|");
+function chNorm(){Object.keys(DMS).forEach(k=>{const nk=k.split("|").map(pk).sort().join("|");DMS[k].forEach(m=>{m.rb=[...new Set((m.rb||[]).map(pk))];});if(nk!==k){DMS[nk]=[...(DMS[nk]||[]),...DMS[k]].sort((x,y)=>new Date(x.t)-new Date(y.t));delete DMS[k];}});}
 const chIni=s=>String(s||"?").replace(/[^A-Za-z\s]/g," ").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
 const chHue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h;};
 const chRole=a=>a?(a.jab||RT[a.type]||""):"";
@@ -7484,27 +7495,28 @@ const chDur=s=>String(Math.floor(s/60))+":"+String(s%60).padStart(2,"0");
 function chSeed(){if(Object.keys(DMS).length)return;const b=new Date();b.setDate(b.getDate()-1);const at=(h,m)=>{const t=new Date(b);t.setHours(h,m,0,0);return t;};
  DMS[chKey("adm-OT","cab-SUB")]=[{id:"dm1",t:at(9,12),f:"cab-SUB",pid:"GONE-2026-0140",txt:"Selamat pagi, quotation vendor untuk repair kopling BTT sudah kami lampirkan ya.",rb:["adm-OT"]},
   {id:"dm2",t:at(9,40),f:"adm-OT",pid:"GONE-2026-0140",txt:"Pagi, sudah kami terima. Foto kerusakan GPU07 mohon dikirim yang lebih jelas bagian koplingnya.",rb:["cab-SUB"]},
-  {id:"dm3",t:at(10,5),f:"cab-SUB",pid:"GONE-2026-0140",kind:"vn",dur:14,rb:[]}];}
-function chPrev(m,me){const y=m.f===me?"Anda: ":"";if(m.sys)return m.txt;if(m.kind==="img")return y+"📷 Foto"+(m.txt?" · "+m.txt:"");if(m.kind==="doc")return y+"📄 "+(m.name||"Dokumen");if(m.kind==="vn")return y+"🎤 Pesan suara ("+chDur(m.dur||0)+")";return y+(m.txt||"");}
-function chConvs(){const me=ACC.id;return Object.keys(DMS).filter(k=>k.split("|").includes(me)&&(DMS[k]||[]).length).map(k=>{const L=DMS[k],peer=k.split("|").find(x=>x!==me)||me;
- return {k,peer,last:L[L.length-1],un:L.filter(m=>!m.sys&&m.f!==me&&!(m.rb||[]).includes(me)).length};}).filter(c=>chAcc(c.peer)).sort((x,y)=>new Date(y.last.t)-new Date(x.last.t));}
+  {id:"dm3",t:at(10,5),f:"cab-SUB",pid:"GONE-2026-0140",kind:"vn",dur:14,rb:[]}];chNorm();}
+function chPrev(m,me){const y=pk(m.f)===me?"Anda: ":"";if(m.sys)return m.txt;if(m.kind==="img")return y+"📷 Foto"+(m.txt?" · "+m.txt:"");if(m.kind==="doc")return y+"📄 "+(m.name||"Dokumen");if(m.kind==="vn")return y+"🎤 Pesan suara ("+chDur(m.dur||0)+")";return y+(m.txt||"");}
+function chConvs(){const me=myN();return Object.keys(DMS).filter(k=>k.split("|").includes(me)&&(DMS[k]||[]).length).map(k=>{const L=DMS[k],peer=k.split("|").find(x=>x!==me)||me;
+ return {k,peer,last:L[L.length-1],un:L.filter(m=>!m.sys&&pk(m.f)!==me&&!(m.rb||[]).includes(me)).length};}).filter(c=>chAcc(c.peer)).sort((x,y)=>new Date(y.last.t)-new Date(x.last.t));}
 const chUnreadAll=()=>ACC?chConvs().reduce((a,c)=>a+c.un,0):0;
-function chMarkRead(peer){const L=DMS[chKey(ACC.id,peer)]||[];let ch=false;L.forEach(m=>{if(m.f!==ACC.id){m.rb=m.rb||[];if(!m.rb.includes(ACC.id)){m.rb.push(ACC.id);ch=true;}}});return ch;}
+function chMarkRead(peer){const L=DMS[chKey(ACC.id,peer)]||[],me=myN();let ch=false;L.forEach(m=>{if(pk(m.f)!==me){m.rb=m.rb||[];if(!m.rb.includes(me)){m.rb.push(me);ch=true;}}});if(ch)chSeenAll();return ch;}
 const chWhen=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?jam(d):tglS(d);};
 function chAv(a,lg){const n=a?a.nama:"?";return `<span class="cha${lg?" lg":""}" style="--hh:${chHue(n)}">${chIni(n)}</span>`;}
-function chChats(){const q=CHV.q.toLowerCase(),me=ACC.id,cv=chConvs().filter(c=>{const a=chAcc(c.peer);return !q||[a.nama,a.jab,a.tel,chPrev(c.last,me)].join(" ").toLowerCase().includes(q);});
- return cv.map(c=>{const a=chAcc(c.peer);return `<button class="chc" data-act="chOpen" data-a="${a.id}">${chAv(a)}<div class="chcn"><div class="chc1"><b>${esc(a.nama)}</b><small class="${c.un?"un":""}">${chWhen(c.last.t)}</small></div>
-  <div class="chc2"><span>${c.last.f===me&&!c.last.sys?`<em class="${(c.last.rb||[]).includes(c.peer)?"rd":""}">✓✓</em> `:""}${esc(chPrev(c.last,me).replace(/^Anda: /,""))}</span>${c.un?`<i>${c.un}</i>`:""}</div></div></button>`;}).join("")
+function chChats(){const q=CHV.q.toLowerCase(),me=myN(),cv=chConvs().filter(c=>{const a=chAcc(c.peer);return !q||[a.nama,a.jab,a.tel,chPrev(c.last,me)].join(" ").toLowerCase().includes(q);});
+ return cv.map(c=>{const a=chAcc(c.peer);return `<button class="chc" data-act="chOpen" data-a="${esc(c.peer)}">${chAv(a)}<div class="chcn"><div class="chc1"><b>${esc(a.nama)}</b><small class="${c.un?"un":""}">${chWhen(c.last.t)}</small></div>
+  <div class="chc2"><span>${pk(c.last.f)===me&&!c.last.sys?`<em class="${(c.last.rb||[]).includes(c.peer)?"rd":""}">✓✓</em> `:""}${esc(chPrev(c.last,me).replace(/^Anda: /,""))}</span>${c.un?`<i>${c.un}</i>`:""}</div></div></button>`;}).join("")
   ||`<div class="chempty" style="margin:30px 16px">${q?"Chat tidak ditemukan.":"Belum ada chat. Tekan tombol <b>+</b> untuk memulai chat baru dengan kontak."}</div>`;}
-function chContacts(){const q=CHV.q.toLowerCase(),me=ACC.id,m=a=>!q||[a.nama,a.jab,a.unit,a.cab,a.tel,RT[a.type]].join(" ").toLowerCase().includes(q);
- const K=ACCS.filter(a=>a.id!==me&&m(a)).sort((x,y)=>x.nama.localeCompare(y.nama));
- return `<div class="chsec">Kontak G-ONE (${K.length})</div>`+K.map(a=>`<button class="chc" data-act="chOpen" data-a="${a.id}">${chAv(a)}<div class="chcn"><div class="chc1"><b>${esc(a.nama)}</b></div><div class="chc2"><span>${esc(chRole(a))}${a.tel?` · ${esc(a.tel)}`:""}</span></div></div></button>`).join("")||'<div class="chempty" style="margin:16px">Kontak tidak ditemukan.</div>';}
+function chContacts(){const q=CHV.q.toLowerCase(),me=myN(),G=new Map();ACCS.forEach(a=>{if(a.nama===me)return;const g=G.get(a.nama);if(g){g.jab2.push(a.jab);g.all.push(a);}else G.set(a.nama,{...a,jab2:[a.jab],all:[a]});});
+ const m=a=>!q||[a.nama,...a.jab2,...a.all.map(x=>x.unit),...a.all.map(x=>x.cab),a.tel,RT[a.type]].join(" ").toLowerCase().includes(q);
+ const K=[...G.values()].filter(m).sort((x,y)=>x.nama.localeCompare(y.nama));
+ return `<div class="chsec">Kontak G-ONE (${K.length})</div>`+K.map(a=>`<button class="chc" data-act="chOpen" data-a="${esc(a.nama)}">${chAv(a)}<div class="chcn"><div class="chc1"><b>${esc(a.nama)}</b></div><div class="chc2"><span>${esc(a.jab2.join(" · "))}${a.tel?` · ${esc(a.tel)}`:""}</span></div></div></button>`).join("")||'<div class="chempty" style="margin:16px">Kontak tidak ditemukan.</div>';}
 function chBody(m){if(m.kind==="img")return `<div class="chimg">${m.thumb?`<img src="${m.thumb}" alt="">`:`<div class="chimgph">📷</div>`}</div>${m.txt?`<div class="cht">${esc(m.txt)}</div>`:""}`;
  if(m.kind==="doc")return `<button class="chdoc" data-act="chDoc" data-n="${esc(m.name||"")}"><span class="chdi">${/\.pdf$/i.test(m.name||"")?"PDF":/\.xlsx?$/i.test(m.name||"")?"XLS":/\.docx?$/i.test(m.name||"")?"DOC":"FILE"}</span><div><b>${esc(m.name||"Dokumen")}</b><small>${m.size?fsz(m.size):""}</small></div></button>${m.txt?`<div class="cht">${esc(m.txt)}</div>`:""}`;
  if(m.kind==="vn")return `<div class="chvn"><button class="chvp" data-act="chPlay" data-id="${m.id}">▶</button><div class="chvw"><i style="width:0%"></i>${Array.from({length:28},(_,i)=>`<b style="height:${4+((i*37+(m.dur||5)*7)%14)}px"></b>`).join("")}</div><small>${chDur(m.dur||0)}</small></div>`;
  return `<div class="cht">${esc(m.txt).replace(/\n/g,"<br>")}</div>`;}
 function chList(peer){const L=DMS[chKey(ACC.id,peer)]||[];let last="",h="",lp=null;L.forEach(m=>{const d=tglS(m.t);if(d!==last){last=d;h+=`<div class="chday"><span>${d}</span></div>`;}
-  if(m.sys){h+=`<div class="chsys"><span>${esc(m.txt)} · ${jam(m.t)}</span></div>`;return;}const me=m.f===ACC.id,rd=me&&(m.rb||[]).includes(peer),pp=m.pid&&m.pid!==lp&&byId(m.pid);lp=m.pid||null;
+  if(m.sys){h+=`<div class="chsys"><span>${esc(m.txt)} · ${jam(m.t)}</span></div>`;return;}const me=pk(m.f)===myN(),rd=me&&(m.rb||[]).includes(pk(peer)),pp=m.pid&&m.pid!==lp&&byId(m.pid);lp=m.pid||null;
   h+=`<div class="chm ${me?"me":""}"><div class="chb">${pp?`<button class="chpt" data-act="chPOpen" data-id="${pp.id}" title="Buka pengajuan">🔗 ${esc(regNo(pp.id))}</button>`:""}${chBody(m)}<span class="chtm">${jam(m.t)}${me?` <i class="${rd?"rd":""}">✓✓</i>`:""}</span></div></div>`;});
  const a=chAcc(peer);return h||`<div class="chempty">💬 Mulai percakapan dengan ${esc(a?a.nama:"")}.<br>Pilih pengajuan terkait di atas supaya chat tercatat di kronologis berkas.</div>`;}
 function chCallHtml(){const c=CHV.call;if(!c)return "";const a=chAcc(c.peer),s=c.t0?Math.floor((Date.now()-c.t0)/1000):0;
@@ -7521,7 +7533,7 @@ function chRender(full){const P=document.getElementById("chatP");if(!P||!ACC)ret
  if(full||CHV.acc!==key||!P.firstChild){CHV.acc=key;
   if(!pr&&!CHV.pick){P.innerHTML=`<div class="chh"><b class="chtt">Chat</b><span style="flex:1"></span></div><div class="chs"><input type="search" id="chQ" placeholder="Cari chat" value="${esc(CHV.q)}" autocomplete="off"></div><div class="chcl"></div><button class="chfab" data-act="chNew" title="Chat baru">＋</button>`;}
   else if(!pr){P.innerHTML=`<div class="chh"><button class="chbk" data-act="chBack" title="Kembali">←</button><div class="chn"><b>Pilih kontak</b><small>${ACCS.length-1} kontak G-ONE · nomor HP dari master data akun</small></div></div><div class="chs"><input type="search" id="chQ" placeholder="Cari nama, jabatan, unit, cabang, no. HP" value="${esc(CHV.q)}" autocomplete="off"></div><div class="chcl"></div>`;}
-  else{const a=chAcc(pr);P.innerHTML=`<div class="chh"><button class="chbk" data-act="chBack" title="Kembali ke daftar chat">←</button>${chAv(a,true)}<div class="chn"><b>${esc(a.nama)}</b><small>${esc(chRole(a))}${a.tel?` · ${esc(a.tel)}`:""}</small></div>
+  else{const a=chAcc(pr),jb=[...new Set(ACCS.filter(x=>x.nama===a.nama).map(x=>x.jab))].join(" · ");P.innerHTML=`<div class="chh"><button class="chbk" data-act="chBack" title="Kembali ke daftar chat">←</button>${chAv(a,true)}<div class="chn"><b>${esc(a.nama)}</b><small>${esc(jb)}${a.tel?` · ${esc(a.tel)}`:""}</small></div>
    <button class="chic" data-act="chCall" data-k="voice" title="Telepon">📞</button><button class="chic" data-act="chCall" data-k="video" title="Panggilan video">🎥</button></div>
    <div class="chpw"></div><div class="chl"></div><div class="chcw"></div><div class="chiw"></div>`;P.querySelector(".chiw").innerHTML=chInput();}}
  if(!pr){const C=P.querySelector(".chcl");if(C)C.innerHTML=CHV.pick?chContacts():chChats();}
@@ -7582,6 +7594,27 @@ syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r&&$("#mailp").cla
 addEventListener("resize",()=>{if($("#mailp")&&$("#mailp").classList.contains("on"))chSw();});
 closeMail=(o=>function(){if(CHV.call)chEndCall();if(CHV.rec){clearInterval(CHV.rec.iv);if(CHV.rec.st)CHV.rec.st.getTracks().forEach(x=>x.stop());CHV.rec=null;}return o.apply(this,arguments);})(closeMail);
 login=(o=>function(){CHV.peer=null;CHV.q="";CHV.pick=false;CHV.acc=null;CHV.att=false;CHV.rec=null;if(CHV.call){clearInterval(CHV.call.iv);clearTimeout(CHV.call.to);CHV.call=null;}return o.apply(this,arguments);})(login);
+
+/* ===== notifikasi chat masuk: badge menu Koordinasi, tombol melayang, kartu pop-up + suara ===== */
+CHV.seen=null;
+function chIncoming(){if(!ACC)return [];const me=myN(),o=[];Object.keys(DMS).forEach(k=>{if(!k.split("|").includes(me))return;const peer=k.split("|").find(x=>x!==me)||me;(DMS[k]||[]).forEach(m=>{if(!m.sys&&pk(m.f)!==me&&!(m.rb||[]).includes(me))o.push({m,peer});});});return o;}
+function chSeenAll(){CHV.seen=new Set(chIncoming().map(x=>x.m.id));}
+function chNotify(){if(!ACC)return;const inc=chIncoming();if(!CHV.seen){CHV.seen=new Set(inc.map(x=>x.m.id));return;}
+ const nw=inc.filter(x=>!CHV.seen.has(x.m.id));nw.forEach(x=>CHV.seen.add(x.m.id));if(!nw.length)return;
+ const open=$("#mailp").classList.contains("on")&&chView()!=="email"&&CHV.peer&&nw.every(x=>x.peer===pk(CHV.peer));if(open)return;
+ const x=nw[nw.length-1],a=chAcc(x.peer);let el=document.getElementById("chToast");if(!el){el=document.createElement("div");el.id="chToast";document.body.appendChild(el);}
+ el.innerHTML=`<button data-act="chToastOpen" data-a="${esc(x.peer)}">${chAv(a)}<div><b>${esc(a?a.nama:x.peer)}${nw.length>1?` <small>+${nw.length-1} pesan</small>`:""}</b><span>${esc(chPrev(x.m,"").slice(0,90))}</span></div></button><button class="x" data-act="chToastX">✕</button>`;
+ el.className="on";clearTimeout(CHV.tt);CHV.tt=setTimeout(()=>{el.className="";},7000);
+ try{dingPlay();}catch(_){}}
+renderBadges=(o=>function(){const r=o.apply(this,arguments);try{chBadge();}catch(_){}return r;})(renderBadges);
+renderNav=(o=>function(){const r=o.apply(this,arguments);try{chBadge();}catch(_){}return r;})(renderNav);
+function chBadge(){if(!ACC)return;const c=chUnreadAll(),m=unreadAll(),n=c+m;const f=document.getElementById("fabN");if(f){f.textContent=n;f.style.display=n?"":"none";}
+ document.querySelectorAll('[data-act="inbox"]').forEach(b=>{if(b.closest(".mailp")||b.id==="fab"||b.querySelector("#fabN"))return;let s=b.querySelector(".badge");if(n){if(!s){s=document.createElement("span");s.className="badge";b.appendChild(s);}s.textContent=n;}else if(s)s.remove();});chSw();}
+onAct8=(o=>function(act,a){if(act==="chToastX"){const e=document.getElementById("chToast");if(e)e.className="";return true;}
+ if(act==="chToastOpen"){const e=document.getElementById("chToast");if(e)e.className="";CHV.peer=a.dataset.a;CHV.pick=false;CHV.q="";if(chView()==="email")CHV.v=chWide()?"split":"chat";if(typeof openInbox==="function")openInbox();else{MAIL.mode="inbox";renderMail();mailOpen();}chRender(true);return true;}
+ return o.apply(this,arguments);})(onAct8);
+syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r){chNotify();chBadge();}}catch(_){}return r;})(syApply);
+login=(o=>function(){const r=o.apply(this,arguments);try{chSeed();CHV.seen=null;setTimeout(()=>{chNotify();chBadge();const inc=chIncoming();if(inc.length){CHV.seen=new Set();chNotify();}},900);}catch(_){}return r;})(login);
 
 </script>
 </body>
