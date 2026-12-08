@@ -2136,6 +2136,19 @@ body{background:#F7F8FA!important}
  .mailp.duo .mh .mbk:active{background:rgba(255,255,255,.15)}
  .mailp.duo .cvsw{margin-right:0!important}
 }
+/* iOS: matikan pembesaran teks otomatis (bikin judul dokumen bertumpuk) */
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#docPages,#docPages *{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
+#docModal.fitm .page{overflow:hidden}
+#docModal.fitm .page table{table-layout:auto;max-width:100%}
+/* header pratinjau dokumen di HP: ringkas */
+@media(max-width:760px){
+ #docModal .dbar{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));position:sticky;top:0;z-index:3}
+ #docModal #docTitle{flex:1;min-width:0;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #docModal #docTitle small{display:none}
+ #docModal .dbar .btn{flex:none;padding:8px 12px;font-size:13px;white-space:nowrap}
+}
+#docModal .ds{display:none}@media(max-width:760px){#docModal .dl{display:none}#docModal .ds{display:inline}}
 </style>
 </head>
 <body>
@@ -2259,8 +2272,8 @@ body{background:#F7F8FA!important}
 <div class="modal" id="lockM"><div class="mbox" id="lbox"></div></div>
 <div class="modal" id="docModal">
   <div class="dbar"><b id="docTitle">Dokumen</b>
-    <button class="btn ghost sm" data-act="print">Cetak / simpan PDF</button>
-    <button class="btn sm" data-act="closeM" data-m="docModal">✕ Tutup</button></div>
+    <button class="btn ghost sm" data-act="print" title="Cetak / simpan PDF"><span class="dl">Cetak / simpan PDF</span><span class="ds">⤓ PDF</span></button>
+    <button class="btn sm" data-act="closeM" data-m="docModal" title="Tutup">✕<span class="dl"> Tutup</span></button></div>
   <div id="docPages"></div>
 </div>
 <button class="fab" data-act="inbox" id="fab">✉ Koordinasi <span class="badge" id="fabN"></span></button>
