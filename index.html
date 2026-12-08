@@ -2009,7 +2009,7 @@ body{background:#F7F8FA!important}
           <div class="covlegend">
             <div><i class="d-v1"></i> Tahap 1 — sudah berjalan di G-ONE</div>
             <div><i class="d-back"></i> Berkas dikembalikan ke pengaju</div>
-            <div><i class="d-lk"></i> 🔒 Tahap 2–5 — dibuka setelah Tahap 1 optimal</div>
+            <div><i class="d-lk"></i> 🔒 Tahap 2–6 — dibuka setelah Tahap 1 optimal</div>
           </div>
         </div>
         <div class="cols">
@@ -2942,12 +2942,13 @@ const STAGES10=[
  {n:"Permohonan",u:"Unit Pengaju / Cabang",v:1},{n:"Verifikasi UST",u:"UST terkait · jumlah SDM / produksi",v:1,ust:1},{n:"Verifikasi PPJA",u:"Disposisi GH · Admin · Reviewer · Approver",v:1},
  {n:"Buat PPA / Tanpa PPA",u:"User cabang / unit",v:2,fork:["Buat PPA","Tanpa PPA"]},{n:"Review Budgeting",u:"Analyst Budgeting",v:2},{n:"Approval Line",u:"PPA · Tanpa PPA · SPP",v:2},
  {n:"Approval Direksi",u:"DK & Direktur terkait",v:2},{n:"Pengadaan",u:"HB Procurement",v:3},{n:"Legal",u:"UL — kontrak / perjanjian",v:4},{n:"Serah Terima",u:"User & Vendor",v:4},
- {n:"Verifikasi Acc. & Tax",u:"KF Accounting & Tax",v:4},{n:"Voucher & Pencairan",u:"Unit Kasir",v:4}];
+ {n:"Verifikasi Acc. & Tax",u:"KF Accounting & Tax",v:5},{n:"Voucher & Pencairan",u:"Unit Kasir",v:5}];
 const LOCKV={
  2:{t:"PPA & Anggaran",scope:["Sudah dikembangkan (menunggu dibuka): PPA / Tanpa PPA (PPA · SPP · Non Pengadaan) otomatis dari EE rilis, disposisi & review budgeting, Monitoring PPA & Tanpa PPA, Approval Direksi, Pergeseran Anggaran","Menu RKAP: 4 jenis RKAP (Produksi & Pendapatan, Laba Rugi / PnL, Investasi, SDM), diinput setelah finalisasi RUPS — memotong anggaran PPA & Tanpa PPA"]},
  3:{t:"Pengadaan",scope:["Pengadaan dimulai setelah SPP disetujui: review dokumen, negosiasi vendor, dan PO"]},
- 4:{t:"Legal, Serah Terima & Pembayaran",scope:["Legal: review & penandatanganan kontrak / perjanjian dengan vendor","Serah terima (BAST) antara user dan vendor","Verifikasi Accounting & Tax (KF)","Voucher dan pencairan oleh Unit Kasir"]},
- 5:{t:"SLA & Bottleneck, Budget Guardrail & Executive View",scope:["Dashboard SLA & bottleneck lintas tahap (Tahap 1–4), serta eskalasi otomatis","Budget guardrail dan radar kontrak","Executive View untuk Direksi, serta tata kelola akses"]}};
+ 4:{t:"Legal & Serah Terima",scope:["Legal: review & penandatanganan kontrak / perjanjian dengan vendor","Serah terima (BAST) antara user dan vendor"]},
+ 5:{t:"Verifikasi Accounting & Pembayaran",scope:["Verifikasi Accounting & Tax (KF)","Voucher dan pencairan oleh Unit Kasir"]},
+ 6:{t:"SLA & Bottleneck, Budget Guardrail & Executive View",scope:["Dashboard SLA & bottleneck lintas tahap (Tahap 1–5), serta eskalasi otomatis","Budget guardrail dan radar kontrak","Executive View untuk Direksi, serta tata kelola akses"]}};
 const TITLES={pagu:["Permohonan Lintas Cabang/Unit","Permohonan sisa pagu anggaran antar cabang / unit (PPJA) melalui nota dinas"],monitor:["Monitor Pengajuan",""],
  dirapr:["Approval Direksi","Tahap 2 · PPA & Tanpa PPA yang memerlukan persetujuan Direktur terkait dan Direktur Keuangan & MR — posisi per direktur"],
  ppamon:["Monitoring PPA & Tanpa PPA","Tahap 2 · posisi approval line setiap PPA, Tanpa PPA (SPP) dan Tanpa PPA non pengadaan — filter per lapis persetujuan"],
@@ -6132,8 +6133,9 @@ function navItems(){
   {act:"inbox",ic:"✉",t:"Koordinasi (Email)",badge:"mail"},{v:"cek",ic:"▦",t:"Kelengkapan Dokumen"},
   ...(T2OPEN&&ppaScope()?[{lbl:"TAHAP 2 · PPA & ANGGARAN · AKTIF",cls:"v2"},...(canMakePPA()?[{v:"ppa",ic:"◷",t:"PPA / Tanpa PPA",badge:"ppa"}]:[]),{v:"ppamon",ic:"⋯",t:"Monitoring PPA & Tanpa PPA",badge:canMakePPA()?null:"ppa"},{v:"dirapr",ic:"✍",t:"Approval Direksi",badge:"dir"},{v:"geser",ic:"⇄",t:"Pergeseran Anggaran"}]:[{lbl:"TAHAP 2 · PPA & ANGGARAN 🔒"},{lk:2,ic:"◷",t:"PPA / Tanpa PPA"},{lk:2,ic:"⋯",t:"Monitoring PPA & Tanpa PPA"},{lk:2,ic:"✍",t:"Approval Direksi"},{lk:2,ic:"⇄",t:"Pergeseran Anggaran"}]),{lk:2,ic:"▥",t:"RKAP Anggaran"},
   {lbl:"TAHAP 3 · PENGADAAN 🔒"},{lk:3,ic:"◫",t:"Pengadaan"},
-  {lbl:"TAHAP 4 · LEGAL, SERAH TERIMA & PEMBAYARAN 🔒"},{lk:4,ic:"§",t:"Legal"},{lk:4,ic:"⇄",t:"Serah Terima"},{lk:4,ic:"✓",t:"Verifikasi Acc. & Tax"},{lk:4,ic:"◧",t:"Voucher & Pencairan"},
-  {lbl:"TAHAP 5 · MONITORING EKSEKUTIF 🔒"},{lk:5,ic:"◔",t:"SLA & Bottleneck"},{lk:5,ic:"⛨",t:"Budget Guardrail"},{lk:5,ic:"◈",t:"Executive View"},
+  {lbl:"TAHAP 4 · LEGAL & SERAH TERIMA 🔒"},{lk:4,ic:"§",t:"Legal"},{lk:4,ic:"⇄",t:"Serah Terima"},
+  {lbl:"TAHAP 5 · VERIFIKASI ACC. & PEMBAYARAN 🔒"},{lk:5,ic:"✓",t:"Verifikasi Acc. & Tax"},{lk:5,ic:"◧",t:"Voucher & Pencairan"},
+  {lbl:"TAHAP 6 · MONITORING EKSEKUTIF 🔒"},{lk:6,ic:"◔",t:"SLA & Bottleneck"},{lk:6,ic:"⛨",t:"Budget Guardrail"},{lk:6,ic:"◈",t:"Executive View"},
   {lbl:"LAINNYA"},{v:"set",ic:"⚙",t:"Pengaturan"},{v:"about",ic:"◌",t:"Tentang Prototype"}];}
 function renderBNav(vN,mN,uN){
  const vv=isPPJA()?"verif":"vmon",it=[["monitor","▤","Beranda",0],...(canSubmit()?[["ajukan","✎","Ajukan",uN]]:[]),[vv,isPPJA()?"✓":"👁",isPPJA()?"Verifikasi":"Monitoring",isPPJA()?vN:0],["@mail","✉","Email",mN],["@menu","☰","Menu",0]];
@@ -6159,7 +6161,7 @@ function lockModal(n){
 }
 function renderAbout(){
  $("#verList").innerHTML=`<div class="alert a-grn"><span class="i">1</span><div><b>Tahap 1 — Permohonan & Persetujuan PPJA/UST · AKTIF</b><span>Login per akun dengan hak akses; form pengaju dengan checklist dokumen per item & Add Attachment; nota dinas otomatis (nomor G-ONE atau E-letter); verifikasi berjenjang Admin → Approver PPJA; rilis surat balasan + EE; kronologis dengan durasi per pihak; SLA (verifikasi ${SLA} hari kerja, tanggapan pengaju ${SLA_CAB} hari kerja); tolak / batal / draf revisi (REV); koordinasi email; notifikasi push & email.</span></div></div>`+
- [2,3,4,5].map(n=>`<div class="alert" style="background:var(--paper)"><span class="i" style="background:#94A3B8">🔒</span><div><b>Tahap ${n} — ${LOCKV[n].t}</b><span>${n<5?`Langkah ${STAGES10.map((s,i)=>s.v===n?i+1:null).filter(Boolean).join(", ")}: `:"Lintas tahap: "}${LOCKV[n].scope.join("; ")}.</span></div></div>`).join("");
+ [2,3,4,5,6].map(n=>`<div class="alert" style="background:var(--paper)"><span class="i" style="background:#94A3B8">🔒</span><div><b>Tahap ${n} — ${LOCKV[n].t}</b><span>${n<6?`Langkah ${STAGES10.map((s,i)=>s.v===n?i+1:null).filter(Boolean).join(", ")}: `:"Lintas tahap: "}${LOCKV[n].scope.join("; ")}.</span></div></div>`).join("");
 }
 
 /* ================= PENGATURAN (AKUN & MASTER DATA) ================= */
