@@ -2941,12 +2941,12 @@ function docTitle(n){return String(n||"Dokumen pendukung").replace(/\.[a-z0-9]{2
 const STAGES10=[
  {n:"Permohonan",u:"Unit Pengaju / Cabang",v:1},{n:"Verifikasi UST",u:"UST terkait · jumlah SDM / produksi",v:1,ust:1},{n:"Verifikasi PPJA",u:"Disposisi GH · Admin · Reviewer · Approver",v:1},
  {n:"Buat PPA / Tanpa PPA",u:"User cabang / unit",v:2,fork:["Buat PPA","Tanpa PPA"]},{n:"Review Budgeting",u:"Analyst Budgeting",v:2},{n:"Approval Line",u:"PPA · Tanpa PPA · SPP",v:2},
- {n:"Approval Direksi",u:"DK & Direktur terkait",v:2},{n:"Pengadaan",u:"HB Procurement",v:3},{n:"Legal",u:"UL — kontrak / perjanjian",v:3},{n:"Serah Terima",u:"User & Vendor",v:4},
+ {n:"Approval Direksi",u:"DK & Direktur terkait",v:2},{n:"Pengadaan",u:"HB Procurement",v:3},{n:"Legal",u:"UL — kontrak / perjanjian",v:4},{n:"Serah Terima",u:"User & Vendor",v:4},
  {n:"Verifikasi Acc. & Tax",u:"KF Accounting & Tax",v:4},{n:"Voucher & Pencairan",u:"Unit Kasir",v:4}];
 const LOCKV={
  2:{t:"PPA & Anggaran",scope:["Sudah dikembangkan (menunggu dibuka): PPA / Tanpa PPA (PPA · SPP · Non Pengadaan) otomatis dari EE rilis, disposisi & review budgeting, Monitoring PPA & Tanpa PPA, Approval Direksi, Pergeseran Anggaran","Menu RKAP: 4 jenis RKAP (Produksi & Pendapatan, Laba Rugi / PnL, Investasi, SDM), diinput setelah finalisasi RUPS — memotong anggaran PPA & Tanpa PPA"]},
- 3:{t:"Pengadaan & Legal",scope:["Pengadaan dimulai setelah SPP disetujui: review dokumen, negosiasi vendor, dan PO","Legal: review & penandatanganan kontrak / perjanjian dengan vendor (posisi tahap masih dikonfirmasi — sebelum serah terima / accounting)"]},
- 4:{t:"Serah Terima & Pembayaran",scope:["Serah terima (BAST) antara user dan vendor","Verifikasi Accounting & Tax (KF)","Voucher dan pencairan oleh Unit Kasir"]},
+ 3:{t:"Pengadaan",scope:["Pengadaan dimulai setelah SPP disetujui: review dokumen, negosiasi vendor, dan PO"]},
+ 4:{t:"Legal, Serah Terima & Pembayaran",scope:["Legal: review & penandatanganan kontrak / perjanjian dengan vendor","Serah terima (BAST) antara user dan vendor","Verifikasi Accounting & Tax (KF)","Voucher dan pencairan oleh Unit Kasir"]},
  5:{t:"SLA & Bottleneck, Budget Guardrail & Executive View",scope:["Dashboard SLA & bottleneck lintas tahap (Tahap 1–4), serta eskalasi otomatis","Budget guardrail dan radar kontrak","Executive View untuk Direksi, serta tata kelola akses"]}};
 const TITLES={pagu:["Permohonan Lintas Cabang/Unit","Permohonan sisa pagu anggaran antar cabang / unit (PPJA) melalui nota dinas"],monitor:["Monitor Pengajuan",""],
  dirapr:["Approval Direksi","Tahap 2 · PPA & Tanpa PPA yang memerlukan persetujuan Direktur terkait dan Direktur Keuangan & MR — posisi per direktur"],
@@ -6131,8 +6131,8 @@ function navItems(){
   ...(isPPJA()?[{v:"verif",ic:"✓",t:"Verifikasi PPJA",badge:"verif"}]:[]),...(T()==="cab-apr"?[{act:"ndList",ic:"✍",t:"Approval Nota Dinas",badge:"nd"}]:[]),{v:"vmon",ic:"👁",t:"Monitoring Verifikasi",tag:"VIEW"},
   {act:"inbox",ic:"✉",t:"Koordinasi (Email)",badge:"mail"},{v:"cek",ic:"▦",t:"Kelengkapan Dokumen"},
   ...(T2OPEN&&ppaScope()?[{lbl:"TAHAP 2 · PPA & ANGGARAN · AKTIF",cls:"v2"},...(canMakePPA()?[{v:"ppa",ic:"◷",t:"PPA / Tanpa PPA",badge:"ppa"}]:[]),{v:"ppamon",ic:"⋯",t:"Monitoring PPA & Tanpa PPA",badge:canMakePPA()?null:"ppa"},{v:"dirapr",ic:"✍",t:"Approval Direksi",badge:"dir"},{v:"geser",ic:"⇄",t:"Pergeseran Anggaran"}]:[{lbl:"TAHAP 2 · PPA & ANGGARAN 🔒"},{lk:2,ic:"◷",t:"PPA / Tanpa PPA"},{lk:2,ic:"⋯",t:"Monitoring PPA & Tanpa PPA"},{lk:2,ic:"✍",t:"Approval Direksi"},{lk:2,ic:"⇄",t:"Pergeseran Anggaran"}]),{lk:2,ic:"▥",t:"RKAP Anggaran"},
-  {lbl:"TAHAP 3 · PENGADAAN & LEGAL 🔒"},{lk:3,ic:"◫",t:"Pengadaan"},{lk:3,ic:"§",t:"Legal"},
-  {lbl:"TAHAP 4 · SERAH TERIMA & PEMBAYARAN 🔒"},{lk:4,ic:"⇄",t:"Serah Terima"},{lk:4,ic:"✓",t:"Verifikasi Acc. & Tax"},{lk:4,ic:"◧",t:"Voucher & Pencairan"},
+  {lbl:"TAHAP 3 · PENGADAAN 🔒"},{lk:3,ic:"◫",t:"Pengadaan"},
+  {lbl:"TAHAP 4 · LEGAL, SERAH TERIMA & PEMBAYARAN 🔒"},{lk:4,ic:"§",t:"Legal"},{lk:4,ic:"⇄",t:"Serah Terima"},{lk:4,ic:"✓",t:"Verifikasi Acc. & Tax"},{lk:4,ic:"◧",t:"Voucher & Pencairan"},
   {lbl:"TAHAP 5 · MONITORING EKSEKUTIF 🔒"},{lk:5,ic:"◔",t:"SLA & Bottleneck"},{lk:5,ic:"⛨",t:"Budget Guardrail"},{lk:5,ic:"◈",t:"Executive View"},
   {lbl:"LAINNYA"},{v:"set",ic:"⚙",t:"Pengaturan"},{v:"about",ic:"◌",t:"Tentang Prototype"}];}
 function renderBNav(vN,mN,uN){
