@@ -1822,7 +1822,7 @@ textarea.catv{min-height:96px;field-sizing:content;max-height:420px;resize:verti
 .tile2.tcard::before{display:block!important;content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:14px 14px 0 0;background:hsl(var(--h) 45% 82%)}
 .cols>*{min-width:0}.cols>.card>div[style*="overflow-x"]{max-width:100%}
 .tile2.tcard .tbd::before,.tile2.tcard .tbd::after{display:none!important}
-.cols{grid-template-columns:1fr 300px!important}#rows td.perh{min-width:220px}
+@media(min-width:1101px){.cols{grid-template-columns:1fr 300px!important}#rows td.perh{min-width:220px}}
 .tile2.tcard .tk,.tile2.tcard em{display:none!important}.tile2.tcard .tgo{margin-top:auto}.tile2.tcard>b{margin-bottom:4px!important}
 .tiles3{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:10px!important}
 .tile2.tcard{padding:14px 10px 12px!important;gap:4px;border-radius:12px!important}
@@ -2118,6 +2118,17 @@ body{background:#F7F8FA!important}
 .mailp .chpw select{min-width:0;width:100%;flex:1 1 0;text-overflow:ellipsis}
 .mailp .chh>*{min-width:0}.mailp .chh b,.mailp .chh small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:480px){#mailT .mts{display:none}}
+/* monitor HP: kartu & filter rapi */
+@media(max-width:760px){
+ .cols .tool{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .cols .tool .qbox{grid-column:1/-1;width:100%;max-width:none}
+ .cols .tool select{min-width:0;width:100%;text-overflow:ellipsis}
+ #rows td[data-l="No. Pengajuan"]{grid-column:1/-1!important;grid-row:1!important}
+ #rows td[data-l="Status"]{grid-column:1/-1!important;grid-row:auto!important;text-align:left!important;order:0}
+ #rows td[data-l="Status"] .pill{white-space:normal;line-height:1.35;display:inline-flex;max-width:100%}
+ #rows td[data-l="Perihal"]{grid-row:auto!important}
+}
+@media(max-width:760px){.pipe{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}}
 </style>
 </head>
 <body>
