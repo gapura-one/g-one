@@ -2129,6 +2129,13 @@ body{background:#F7F8FA!important}
  #rows td[data-l="Perihal"]{grid-row:auto!important}
 }
 @media(max-width:760px){.pipe{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}}
+.mailp .mh .mbk{display:none}
+@media(max-width:1024px),(max-height:560px){
+ .mailp.duo .mh>button[data-act=inbox],.mailp.duo .mh>.bmin,.mailp.duo .mh>.bmax,.mailp.duo .mh>button[data-act=mailClose]:not(.mbk){display:none!important}
+ .mailp.duo .mh .mbk{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;margin:0 2px 0 -8px;padding:0;background:none;border:0;color:#fff;border-radius:50%;cursor:pointer;flex:none;order:-1!important}
+ .mailp.duo .mh .mbk:active{background:rgba(255,255,255,.15)}
+ .mailp.duo .cvsw{margin-right:0!important}
+}
 </style>
 </head>
 <body>
@@ -7708,6 +7715,9 @@ renderNP=(o=>function(){const r=o.apply(this,arguments);try{const el=$("#npanel"
  const h=`<div class="nh nchat">💬 Chat masuk (${cv.reduce((a,c)=>a+c.un,0)})</div>${cv.length?cv.map(c=>{const a=chAcc(c.peer);return `<button class="ni nchi" data-act="chToastOpen" data-a="${esc(c.peer)}">${chAv(a)}<span class="nct"><b>${esc(a?a.nama:c.peer)} <i>${c.un}</i></b><span>${esc(chPrev(c.last,myN()).slice(0,80))}</span></span></button>`;}).join(""):`<div class="mut" style="padding:4px">Tidak ada chat baru.</div>`}`;
  const t=el.querySelector(".nt");if(t)t.insertAdjacentHTML("afterend",h);}catch(_){}return r;})(renderNP);
 syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r){renderBell();if(NOTIF.open)renderNP();}}catch(_){}return r;})(syApply);
+/* HP/tablet: tombol kembali ala WA, sembunyikan ☰ — ⤢ ✕ */
+(()=>{const h=document.querySelector("#mailp .mh");if(!h||h.querySelector(".mbk"))return;const b=document.createElement("button");b.className="mbk";b.dataset.act="mailClose";b.title="Kembali";b.setAttribute("aria-label","Kembali");
+ b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';h.insertBefore(b,h.firstChild);})();
 
 </script>
 </body>
