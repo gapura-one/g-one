@@ -2004,6 +2004,22 @@ body{background:#F7F8FA!important}
 @media(max-width:899px){.mailp.duo.cv-split .chatp{width:auto;min-width:0;flex:1;border:0}.mailp.duo.cv-split .emw{display:none}}
 .mailp.duo .mh{flex-wrap:wrap}
 @media(max-width:899px){.mailp.duo .mh #mailT{flex:1 1 100%;order:0}.cvsw{order:1;flex:1;margin:4px 0 0}.cvsw button{flex:1}.mailp.duo .mh>button{order:2;margin-top:4px}}
+/* chat pribadi: daftar kontak */
+.mailp.duo.cv-split{width:min(1280px,calc(100vw - 32px))}
+.chtt{font-size:16px;color:#111827}
+.chs{padding:8px 10px;background:#fff;border-bottom:1px solid #EEF0F2}.chs input{width:100%;border:0;background:#F0F2F5;border-radius:8px;padding:9px 12px;font:inherit;font-size:13px;outline:none}
+.chcl{flex:1;overflow:auto;background:#fff}
+.chsec{font-size:11px;font-weight:700;letter-spacing:.5px;color:#16A34A;text-transform:uppercase;padding:12px 14px 6px}
+.chc{display:flex;gap:10px;align-items:center;width:100%;background:#fff;border:0;border-bottom:1px solid #F1F3F5;padding:10px 14px;text-align:left;cursor:pointer;font:inherit}
+.chc:hover{background:#F5F6F6}
+.chc .cha{width:42px;height:42px;font-size:13px}
+.chcn{flex:1;min-width:0}.chc1,.chc2{display:flex;align-items:center;gap:8px}
+.chc1 b{flex:1;font-size:13.5px;color:#111B21;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chc1 small{font-size:11px;color:#667781}
+.chc2 span{flex:1;font-size:12px;color:#667781;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chc2 i{font-style:normal;background:#22C55E;color:#fff;border-radius:10px;min-width:20px;height:20px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.chbk{border:0;background:none;font-size:18px;cursor:pointer;color:#54656F;padding:0 4px}
+.ccv small{font-size:12px;color:#9FB0C8}
+.mailp .chatp{background-color:#EFEAE2}
 </style>
 </head>
 <body>
@@ -5963,7 +5979,7 @@ function renderMail(){
  if(!ACC)return;const me=ME(),who=ACC.nama+" · "+RT[T()];
  if(MAIL.mode==="inbox"){
   const cnt=k=>k==="out"?0:k==="unread"?threadsFor(me).filter(p=>!trashed(p,me)&&unreadMsgs(p,me).length).length:k==="sched"?DATA.reduce((a,p)=>a+p.msgs.filter(m=>m.fromP===me&&m.sched&&!m.dlv).length,0):k==="draft"?DRAFTS.filter(d=>d.me===me).length:0;
-  $("#mailT").innerHTML=`Koordinasi (email)<small>${esc(who)} · ${pmail(me)} · notifikasi juga masuk ke email Outlook</small>`;
+  $("#mailT").innerHTML=`Koordinasi — Chat &amp; Email<small>${esc(who)} · ${pmail(me)} · notifikasi juga masuk ke email Outlook</small>`;
   $("#mailB").innerHTML=`<div class="mtools"><input class="inp" id="mq" type="search" placeholder="🔍 Cari email: nomor GONE, perihal, cabang, PPJA, atau isi pesan…" value="${esc(MAIL.q)}" autocomplete="off">
    <div class="fchips">${[["all","Kotak masuk"],["out","Kotak keluar"],["unread","Belum dibaca"],["sched","Terjadwal"],["draft","Draf"],["trash","Sampah"]].map(([k,l])=>{const n=cnt(k);return `<button class="fc ${MAIL.f===k?"on":""}" data-act="mf" data-f="${k}">${l}${n?` <i>${n}</i>`:""}</button>`;}).join("")}</div>
    <div class="mleg"><span><i class="lg unr"></i> Belum dibaca</span><span><i class="lg"></i> Sudah dibaca</span><span>${SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',14)} tandai dibaca / belum</span><span>⏱ sisa waktu koordinasi</span></div></div>
@@ -6176,7 +6192,7 @@ function navItems(){
  return [{lbl:"TAHAP 1 · AKTIF",cls:"v1"},{v:"monitor",ic:"▤",t:"Monitor Pengajuan"},
   ...(canSubmit()||SEEALL.includes(T())?[{v:"ajukan",ic:"✎",t:"Ajukan Permohonan",badge:"upd"}]:[]),
   ...(isPPJA()?[{v:"verif",ic:"✓",t:"Verifikasi PPJA",badge:"verif"}]:[]),...(T()==="cab-apr"?[{act:"ndList",ic:"✍",t:"Approval Nota Dinas",badge:"nd"}]:[]),{v:"vmon",ic:"👁",t:"Monitoring Verifikasi",tag:"VIEW"},
-  {act:"inbox",ic:"✉",t:"Koordinasi (Email)",badge:"mail"},{v:"cek",ic:"▦",t:"Kelengkapan Dokumen"},
+  {act:"inbox",ic:"✉",t:"Koordinasi",badge:"mail"},{v:"cek",ic:"▦",t:"Kelengkapan Dokumen"},
   ...(T2OPEN&&ppaScope()?[{lbl:"TAHAP 2 · PPA & ANGGARAN · AKTIF",cls:"v2"},...(canMakePPA()?[{v:"ppa",ic:"◷",t:"PPA / Tanpa PPA",badge:"ppa"}]:[]),{v:"ppamon",ic:"⋯",t:"Monitoring PPA & Tanpa PPA",badge:canMakePPA()?null:"ppa"},{v:"dirapr",ic:"✍",t:"Approval Direksi",badge:"dir"},{v:"geser",ic:"⇄",t:"Pergeseran Anggaran"}]:[{lbl:"TAHAP 2 · PPA & ANGGARAN 🔒"},{lk:2,ic:"◷",t:"PPA / Tanpa PPA"},{lk:2,ic:"⋯",t:"Monitoring PPA & Tanpa PPA"},{lk:2,ic:"✍",t:"Approval Direksi"},{lk:2,ic:"⇄",t:"Pergeseran Anggaran"}]),{lk:2,ic:"▥",t:"RKAP Anggaran"},
   {lbl:"TAHAP 3 · PENGADAAN 🔒"},{lk:3,ic:"◫",t:"Pengadaan"},
   {lbl:"TAHAP 4 · LEGAL & SERAH TERIMA 🔒"},{lk:4,ic:"§",t:"Legal"},{lk:4,ic:"⇄",t:"Serah Terima"},
@@ -7427,68 +7443,83 @@ function regFix(root){if(!root)return;const skip=n=>{for(let e=n.parentElement;e
   .observe(document.body,{childList:true,subtree:true,characterData:true});regFix(document.body);})();
 document.addEventListener("mouseover",e=>{const t=e.target&&e.target.closest&&e.target.closest("[title*='GONE-']");if(t)t.title=t.title.replace(RGX,x=>regNo(x));},{passive:true});
 hay=(o=>function(p){const h=o.apply(this,arguments);return Array.isArray(h)?[...h,regNo(p.id)]:(h+" "+regNo(p.id)).toLowerCase();})(hay);
-/* ===================== Koordinasi: Chat (seperti WhatsApp, + telepon/video) berdampingan dengan Email ===================== */
-const CHV={v:null,pid:null,call:null};
+/* ===================== Koordinasi: Chat pribadi antar akun (seperti WhatsApp, + telepon/video) berdampingan dengan Email =====================
+   Kontak = seluruh akun G-ONE (nomor HP dari master data akun). Percakapan tersimpan di database bersama (store DMS, digabung per id pesan). */
+let DMS={};
+SYST.DMS=[()=>DMS,v=>{if(!v)return;Object.keys(v).forEach(k=>{const L=DMS[k]||(DMS[k]=[]),ids=new Map(L.map(m=>[m.id,m]));(v[k]||[]).forEach(m=>{const o=ids.get(m.id);if(!o){L.push(m);ids.set(m.id,m);}else{o.rb=[...new Set([...(o.rb||[]),...(m.rb||[])])];}});L.sort((x,y)=>new Date(x.t)-new Date(y.t));});}];
+const CHV={v:null,peer:null,q:"",call:null,acc:null};
 const chWide=()=>innerWidth>=900;
 function chView(){if(!CHV.v)CHV.v=chWide()?"split":"chat";if(CHV.v==="split"&&!chWide())CHV.v="chat";return CHV.v;}
-function chSide(p){return ME()===origP(p)||(!isPPJA()&&T()!=="sa"&&ACC.cab===p.cab)?"cab":"ppja";}
-function chPeer(p){return chSide(p)==="cab"?`PPJA ${p.unit}`:p.cab==="KPS"?"Kantor Pusat":`Cabang ${p.cab}`;}
-function chSeed(p){if(p.chat)return;p.chat=[];if(p.id!=="GONE-2026-0140")return;const b=new Date(p.tKirim||p.tBuat||Date.now());
- const at=(d,h,m)=>{const t=new Date(b);t.setDate(t.getDate()+d);t.setHours(h,m,0,0);return t;};
- p.chat=[{id:"c1",t:at(1,9,12),acc:"cab-SUB",who:"MULYADI",role:"Admin Cabang SUB",txt:"Selamat pagi, quotation vendor untuk repair kopling BTT sudah kami lampirkan di berkas ya.",rb:["adm-OT"]},
-  {id:"c2",t:at(1,9,40),acc:"adm-OT",who:TEAM.OT[0],role:"Admin PPJA OT",txt:"Pagi, sudah kami terima. Untuk foto kerusakan GPU07 mohon dikirim yang lebih jelas bagian koplingnya.",rb:["cab-SUB"]},
-  {id:"c3",t:at(1,10,5),acc:"cab-SUB",who:"MULYADI",role:"Admin Cabang SUB",txt:"Siap, siang ini kami update lewat menu Update Lampiran.",rb:["adm-OT"]}];}
-function chUnread(p){if(!p||!p.chat||!ACC)return 0;return p.chat.filter(m=>!m.sys&&m.acc!==ACC.id&&!(m.rb||[]).includes(ACC.id)).length;}
-function chMarkRead(p){let ch=false;(p.chat||[]).forEach(m=>{if(m.acc!==ACC.id){m.rb=m.rb||[];if(!m.rb.includes(ACC.id)){m.rb.push(ACC.id);ch=true;}}});return ch;}
-const chIni=s=>String(s||"?").split(/[\s—-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const chKey=(a,b)=>[a,b].sort().join("|");
+const chAcc=id=>ACCS.find(a=>a.id===id);
+const chIni=s=>String(s||"?").replace(/[^A-Za-z\s]/g," ").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
 const chHue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h;};
-function chList(p){let last="",h="";(p.chat||[]).forEach(m=>{const d=tglS(m.t);if(d!==last){last=d;h+=`<div class="chday"><span>${d}</span></div>`;}
-  if(m.sys){h+=`<div class="chsys"><span>${esc(m.txt)} · ${jam(m.t)}</span></div>`;return;}
-  const me=m.acc===ACC.id,rd=me&&(m.rb||[]).length>0;
-  h+=`<div class="chm ${me?"me":""}">${me?"":`<span class="cha" style="--hh:${chHue(m.who)}">${chIni(m.who)}</span>`}<div class="chb">${me?"":`<b style="color:hsl(${chHue(m.who)} 45% 38%)">${esc(m.who)}<small> · ${esc(m.role||"")}</small></b>`}<div class="cht">${esc(m.txt).replace(/\n/g,"<br>")}</div><span class="chtm">${jam(m.t)}${me?` <i class="${rd?"rd":""}">✓✓</i>`:""}</span></div></div>`;});
- return h||`<div class="chempty">💬 Belum ada percakapan. Mulai chat dengan ${esc(chPeer(p))} — singkat & cepat, untuk hal formal tetap gunakan email.</div>`;}
-function chCallHtml(p){const c=CHV.call;if(!c||c.pid!==p.id)return "";const s=c.t0?Math.floor((Date.now()-c.t0)/1000):0,mm=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
- return `<div class="chcall ${c.kind}"><div class="ccv">${c.kind==="video"?`<div class="ccself">Kamera Anda</div>`:""}<div class="ccav" style="--hh:${chHue(chPeer(p))}">${chIni(chPeer(p))}${c.t0?"":`<i></i><i></i>`}</div>
-  <b>${esc(chPeer(p))}</b><span>${c.t0?(c.kind==="video"?"Panggilan video · ":"Panggilan suara · ")+mm:(c.kind==="video"?"Memanggil video…":"Memanggil…")}</span></div>
-  <div class="ccb"><button class="${c.mute?"on":""}" data-act="chMute" title="Bisukan">${c.mute?"🔇":"🎙"}</button>${c.kind==="video"?`<button class="${c.cam?"on":""}" data-act="chCam" title="Kamera">${c.cam?"🚫":"📷"}</button>`:""}<button class="end" data-act="chEnd" title="Akhiri">📵</button></div></div>`;}
-function chRender(full){const P=document.getElementById("chatP");if(!P)return;const p=MAIL.mode==="thread"&&byId(MAIL.id);if(!p){P.innerHTML="";return;}chSeed(p);
- const vis=chView()!=="email";if(vis&&$("#mailp").classList.contains("on")&&chMarkRead(p)){try{syPush();}catch(_){}}
- if(full||CHV.pid!==p.id||CHV.acc!==ACC.id||!P.querySelector(".chl")){CHV.pid=p.id;CHV.acc=ACC.id;const can=canOpenThread(p);
-  P.innerHTML=`<div class="chh"><span class="cha lg" style="--hh:${chHue(chPeer(p))}">${chIni(chPeer(p))}</span><div class="chn"><b>${esc(chPeer(p))}</b><small>Grup chat ${esc(regNo(p.id))} · ${p.cab==="KPS"?"KPS":"Cabang "+p.cab} ⇄ PPJA ${p.unit}</small></div>
+const chRole=a=>a?(a.jab||RT[a.type]||""):"";
+function chSeed(){if(Object.keys(DMS).length)return;const b=new Date();b.setDate(b.getDate()-1);const at=(h,m)=>{const t=new Date(b);t.setHours(h,m,0,0);return t;};
+ DMS[chKey("adm-OT","cab-SUB")]=[{id:"dm1",t:at(9,12),f:"cab-SUB",txt:"Selamat pagi, quotation vendor untuk repair kopling BTT (G-ONE/SUB/11/26-0140) sudah kami lampirkan ya.",rb:["adm-OT"]},
+  {id:"dm2",t:at(9,40),f:"adm-OT",txt:"Pagi, sudah kami terima. Foto kerusakan GPU07 mohon dikirim yang lebih jelas bagian koplingnya.",rb:["cab-SUB"]},
+  {id:"dm3",t:at(10,5),f:"cab-SUB",txt:"Siap, siang ini kami update lewat menu Update Lampiran.",rb:[]}];}
+function chConvs(){const me=ACC.id;return Object.keys(DMS).filter(k=>k.split("|").includes(me)&&(DMS[k]||[]).length).map(k=>{const L=DMS[k],peer=k.split("|").find(x=>x!==me)||me;
+ return {k,peer,last:L[L.length-1],un:L.filter(m=>!m.sys&&m.f!==me&&!(m.rb||[]).includes(me)).length};}).filter(c=>chAcc(c.peer)).sort((x,y)=>new Date(y.last.t)-new Date(x.last.t));}
+const chUnreadAll=()=>ACC?chConvs().reduce((a,c)=>a+c.un,0):0;
+function chMarkRead(peer){const L=DMS[chKey(ACC.id,peer)]||[];let ch=false;L.forEach(m=>{if(m.f!==ACC.id){m.rb=m.rb||[];if(!m.rb.includes(ACC.id)){m.rb.push(ACC.id);ch=true;}}});return ch;}
+const chWhen=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?jam(d):tglS(d);};
+function chAv(a,lg){const n=a?a.nama:"?";return `<span class="cha${lg?" lg":""}" style="--hh:${chHue(n)}">${chIni(n)}</span>`;}
+function chContacts(){const q=CHV.q.toLowerCase(),me=ACC.id,cv=chConvs(),inCv=new Set(cv.map(c=>c.peer));
+ const m=a=>!q||[a.nama,a.jab,a.unit,a.cab,a.tel,RT[a.type]].join(" ").toLowerCase().includes(q);
+ const row=(a,c)=>`<button class="chc" data-act="chOpen" data-a="${a.id}">${chAv(a)}<div class="chcn"><div class="chc1"><b>${esc(a.nama)}</b>${c?`<small>${chWhen(c.last.t)}</small>`:""}</div>
+  <div class="chc2"><span>${c?esc((c.last.f===me?"Anda: ":"")+(c.last.txt||"")):esc(chRole(a))+(a.tel?` · ${esc(a.tel)}`:"")}</span>${c&&c.un?`<i>${c.un}</i>`:""}</div></div></button>`;
+ const R=cv.filter(c=>m(chAcc(c.peer))),K=ACCS.filter(a=>a.id!==me&&!inCv.has(a.id)&&m(a)).sort((x,y)=>x.nama.localeCompare(y.nama));
+ return `${R.length?`<div class="chsec">Chat</div>${R.map(c=>row(chAcc(c.peer),c)).join("")}`:""}<div class="chsec">Kontak (${K.length})</div>${K.map(a=>row(a,null)).join("")||'<div class="chempty" style="margin:16px">Kontak tidak ditemukan.</div>'}`;}
+function chList(peer){const L=DMS[chKey(ACC.id,peer)]||[];let last="",h="";L.forEach(m=>{const d=tglS(m.t);if(d!==last){last=d;h+=`<div class="chday"><span>${d}</span></div>`;}
+  if(m.sys){h+=`<div class="chsys"><span>${esc(m.txt)} · ${jam(m.t)}</span></div>`;return;}const me=m.f===ACC.id,rd=me&&(m.rb||[]).includes(peer);
+  h+=`<div class="chm ${me?"me":""}"><div class="chb"><div class="cht">${esc(m.txt).replace(/\n/g,"<br>")}</div><span class="chtm">${jam(m.t)}${me?` <i class="${rd?"rd":""}">✓✓</i>`:""}</span></div></div>`;});
+ const a=chAcc(peer);return h||`<div class="chempty">💬 Mulai percakapan dengan ${esc(a?a.nama:"")}. Untuk hal formal & berkas resmi, tetap gunakan email.</div>`;}
+function chCallHtml(){const c=CHV.call;if(!c)return "";const a=chAcc(c.peer),s=c.t0?Math.floor((Date.now()-c.t0)/1000):0,mm=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+ return `<div class="chcall ${c.kind}"><div class="ccv">${c.kind==="video"?`<div class="ccself">${c.cam?"Kamera mati":"Kamera Anda"}</div>`:""}<div class="ccav" style="--hh:${chHue(a.nama)}">${chIni(a.nama)}${c.t0?"":`<i></i><i></i>`}</div>
+  <b>${esc(a.nama)}</b><small>${esc(a.tel||"")}</small><span>${c.t0?(c.kind==="video"?"Panggilan video · ":"Panggilan suara · ")+mm:(c.kind==="video"?"Memanggil video…":"Memanggil…")}</span></div>
+  <div class="ccb"><button class="${c.mute?"on":""}" data-act="chMute" title="Bisukan">${c.mute?"🔇":"🎙"}</button>${c.kind==="video"?`<button class="${c.cam?"on":""}" data-act="chCam" title="Kamera">📷</button>`:""}<button class="end" data-act="chEnd" title="Akhiri">✕</button></div></div>`;}
+function chRender(full){const P=document.getElementById("chatP");if(!P||!ACC)return;chSeed();const pr=CHV.peer&&chAcc(CHV.peer)?CHV.peer:null;
+ const key=(pr||"#list")+"@"+ACC.id;
+ if(full||CHV.acc!==key||!P.firstChild){CHV.acc=key;
+  if(!pr){P.innerHTML=`<div class="chh"><b class="chtt">Chat</b><span class="mut" style="font-size:11.5px;margin-left:auto">${esc(ACC.nama)}</span></div>
+   <div class="chs"><input type="search" id="chQ" placeholder="Cari nama, jabatan, unit, cabang, no. HP" value="${esc(CHV.q)}" autocomplete="off"></div><div class="chcl"></div>`;}
+  else{const a=chAcc(pr);P.innerHTML=`<div class="chh"><button class="chbk" data-act="chBack" title="Kembali ke daftar chat">←</button>${chAv(a,true)}<div class="chn"><b>${esc(a.nama)}</b><small>${esc(chRole(a))}${a.tel?` · ${esc(a.tel)}`:""}</small></div>
    <button class="chic" data-act="chCall" data-k="voice" title="Telepon">📞</button><button class="chic" data-act="chCall" data-k="video" title="Panggilan video">🎥</button></div>
-   <div class="chl"></div><div class="chcw"></div>
-   ${can?`<div class="chi"><textarea id="chatIn" rows="1" placeholder="Ketik pesan" data-id="${p.id}"></textarea><button class="chsend" data-act="chSend" data-id="${p.id}" title="Kirim">➤</button></div>`:`<div class="chi mut" style="justify-content:center;font-size:12px">Anda hanya dapat membaca percakapan ini.</div>`}`;}
- const L=P.querySelector(".chl"),atB=L.scrollHeight-L.scrollTop-L.clientHeight<60;L.innerHTML=chList(p);if(atB||full)L.scrollTop=L.scrollHeight;
- P.querySelector(".chcw").innerHTML=chCallHtml(p);chSw();}
-function chSw(){const m=$("#mailp");if(!m)return;const th=MAIL.mode==="thread"&&!!byId(MAIL.id),v=chView();
- m.classList.toggle("duo",th);["split","chat","email"].forEach(k=>m.classList.toggle("cv-"+k,th&&v===k));
- const s=document.getElementById("cvsw");if(!s)return;s.style.display=th?"":"none";if(!th)return;const p=byId(MAIL.id),n=chUnread(p);
- s.innerHTML=`<button class="${v==="chat"?"on":""}" data-act="cvSet" data-v="chat">💬 Chat${n&&v==="email"?` <i>${n}</i>`:""}</button>${chWide()?`<button class="${v==="split"?"on":""}" data-act="cvSet" data-v="split">▥ Chat + Email</button>`:""}<button class="${v==="email"?"on":""}" data-act="cvSet" data-v="email">✉ Email</button>`;}
+   <div class="chl"></div><div class="chcw"></div><div class="chi"><textarea id="chatIn" rows="1" placeholder="Ketik pesan"></textarea><button class="chsend" data-act="chSend" title="Kirim">➤</button></div>`;}}
+ if(!pr){const C=P.querySelector(".chcl");if(C)C.innerHTML=chContacts();}
+ else{if(chView()!=="email"&&$("#mailp").classList.contains("on")&&chMarkRead(pr)){try{syPush();}catch(_){}}
+  const L=P.querySelector(".chl"),atB=L.scrollHeight-L.scrollTop-L.clientHeight<60;L.innerHTML=chList(pr);if(atB||full)L.scrollTop=L.scrollHeight;P.querySelector(".chcw").innerHTML=chCallHtml();}
+ chSw();}
+function chSw(){const m=$("#mailp");if(!m)return;const v=chView();m.classList.add("duo");["split","chat","email"].forEach(k=>m.classList.toggle("cv-"+k,v===k));
+ const s=document.getElementById("cvsw");if(!s)return;s.style.display="";const n=ACC?chUnreadAll():0;
+ s.innerHTML=`<button class="${v==="chat"?"on":""}" data-act="cvSet" data-v="chat">💬 Chat${n?` <i>${n}</i>`:""}</button>${chWide()?`<button class="${v==="split"?"on":""}" data-act="cvSet" data-v="split">▥ Chat + Email</button>`:""}<button class="${v==="email"?"on":""}" data-act="cvSet" data-v="email">✉ Email</button>`;}
 (()=>{const m=$("#mailp"),B=$("#mailB"),F=$("#mailF");if(!m||!B||document.getElementById("chatP"))return;const wr=document.createElement("div");wr.className="mbody";const em=document.createElement("div");em.className="emw";
  B.parentNode.insertBefore(wr,B);em.appendChild(B);em.appendChild(F);const cp=document.createElement("div");cp.id="chatP";cp.className="chatp";wr.appendChild(cp);wr.appendChild(em);
  const h=m.querySelector(".mh"),sw=document.createElement("span");sw.id="cvsw";sw.className="cvsw";sw.style.display="none";const ib=h.querySelector("[data-act=inbox]");h.insertBefore(sw,ib);})();
-renderMail=(o=>function(){const r=o.apply(this,arguments);try{if(MAIL.mode==="thread"){const s=document.querySelector("#mailT small");chRender(false);}else chSw();}catch(e){console.warn(e);}return r;})(renderMail);
-function chSendNow(p){const t=document.getElementById("chatIn");if(!t)return;const x=t.value.trim();if(!x)return;p.chat=p.chat||[];
- p.chat.push({id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:new Date(),acc:ACC.id,who:ACC.nama,role:RT[T()]+(ACC.unit?" "+ACC.unit:ACC.cab?" "+ACC.cab:""),txt:x,rb:[]});
+renderMail=(o=>function(){const r=o.apply(this,arguments);try{chRender(false);}catch(e){console.warn(e);}return r;})(renderMail);
+function chSendNow(){const t=document.getElementById("chatIn"),pr=CHV.peer;if(!t||!pr)return;const x=t.value.trim();if(!x)return;const k=chKey(ACC.id,pr);(DMS[k]=DMS[k]||[]).push({id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:new Date(),f:ACC.id,txt:x,rb:[]});
  t.value="";t.style.height="";chRender(false);const L=document.querySelector("#chatP .chl");if(L)L.scrollTop=L.scrollHeight;try{syPush();}catch(_){}t.focus();}
-function chEndCall(p){const c=CHV.call;if(!c)return;clearInterval(c.iv);clearTimeout(c.to);const s=c.t0?Math.floor((Date.now()-c.t0)/1000):0;CHV.call=null;
- const q=byId(c.pid);if(q){q.chat=q.chat||[];q.chat.push({id:"s"+Date.now().toString(36),t:new Date(),acc:ACC.id,sys:true,txt:s?`${c.kind==="video"?"🎥 Panggilan video":"📞 Panggilan suara"} ${ACC.nama} ⇄ ${chPeer(q)} · ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`:`${c.kind==="video"?"🎥":"📞"} Panggilan ke ${chPeer(q)} dibatalkan`});try{syPush();}catch(_){}}
- chRender(false);}
-onAct8=(o=>function(act,a){const p=MAIL.id&&byId(MAIL.id);
+function chEndCall(){const c=CHV.call;if(!c)return;clearInterval(c.iv);clearTimeout(c.to);const s=c.t0?Math.floor((Date.now()-c.t0)/1000):0;CHV.call=null;const k=chKey(ACC.id,c.peer);
+ (DMS[k]=DMS[k]||[]).push({id:"s"+Date.now().toString(36),t:new Date(),f:ACC.id,sys:true,txt:s?`${c.kind==="video"?"🎥 Panggilan video":"📞 Panggilan suara"} · ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`:`${c.kind==="video"?"🎥 Panggilan video":"📞 Panggilan"} tidak tersambung`,rb:[]});try{syPush();}catch(_){}chRender(false);}
+onAct8=(o=>function(act,a){
  switch(act){
- case "cvSet":CHV.v=a.dataset.v;chRender(true);if(CHV.v!=="chat")renderMail();return true;
- case "chSend":if(p)chSendNow(p);return true;
- case "chCall":{if(!p)return true;if(CHV.call)chEndCall(p);const c=CHV.call={pid:p.id,kind:a.dataset.k,t0:0,mute:false,cam:false};chRender(false);
-  c.to=setTimeout(()=>{if(CHV.call!==c)return;c.t0=Date.now();c.iv=setInterval(()=>{if(CHV.call!==c){clearInterval(c.iv);return;}const w=document.querySelector("#chatP .chcw");if(w&&byId(c.pid))w.innerHTML=chCallHtml(byId(c.pid));},1000);chRender(false);},2200);return true;}
+ case "cvSet":CHV.v=a.dataset.v;chRender(true);renderMail();return true;
+ case "chOpen":CHV.peer=a.dataset.a;if(chView()==="email")CHV.v=chWide()?"split":"chat";chRender(true);setTimeout(()=>{const t=document.getElementById("chatIn");if(t&&chWide())t.focus();},30);return true;
+ case "chBack":if(CHV.call)chEndCall();CHV.peer=null;chRender(true);return true;
+ case "chSend":chSendNow();return true;
+ case "chCall":{if(!CHV.peer)return true;if(CHV.call)chEndCall();const c=CHV.call={peer:CHV.peer,kind:a.dataset.k,t0:0,mute:false,cam:false};chRender(false);
+  c.to=setTimeout(()=>{if(CHV.call!==c)return;c.t0=Date.now();c.iv=setInterval(()=>{if(CHV.call!==c){clearInterval(c.iv);return;}const w=document.querySelector("#chatP .chcw");if(w)w.innerHTML=chCallHtml();},1000);chRender(false);},2200);return true;}
  case "chMute":if(CHV.call){CHV.call.mute=!CHV.call.mute;chRender(false);}return true;
  case "chCam":if(CHV.call){CHV.call.cam=!CHV.call.cam;chRender(false);}return true;
- case "chEnd":if(p)chEndCall(p);return true;}
+ case "chEnd":chEndCall();return true;}
  return o.apply(this,arguments);})(onAct8);
-document.addEventListener("keydown",e=>{const t=e.target;if(t&&t.id==="chatIn"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();const p=byId(t.dataset.id);if(p)chSendNow(p);}});
-document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="chatIn"){t.style.height="";t.style.height=Math.min(120,t.scrollHeight)+"px";}});
-syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r&&$("#mailp").classList.contains("on")&&MAIL.mode==="thread")chRender(false);}catch(_){}return r;})(syApply);
-addEventListener("resize",()=>{if($("#mailp")&&$("#mailp").classList.contains("duo"))chSw();});
-closeMail=(o=>function(){if(CHV.call){const p=byId(CHV.call.pid);if(p)chEndCall(p);}return o.apply(this,arguments);})(closeMail);
+document.addEventListener("keydown",e=>{const t=e.target;if(t&&t.id==="chatIn"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();chSendNow();}});
+document.addEventListener("input",e=>{const t=e.target;if(!t)return;if(t.id==="chatIn"){t.style.height="";t.style.height=Math.min(120,t.scrollHeight)+"px";}if(t.id==="chQ"){CHV.q=t.value;const C=document.querySelector("#chatP .chcl");if(C)C.innerHTML=chContacts();}});
+syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r&&$("#mailp").classList.contains("on"))chRender(false);}catch(_){}return r;})(syApply);
+addEventListener("resize",()=>{if($("#mailp")&&$("#mailp").classList.contains("on"))chSw();});
+closeMail=(o=>function(){if(CHV.call)chEndCall();return o.apply(this,arguments);})(closeMail);
+login=(o=>function(){CHV.peer=null;CHV.q="";CHV.acc=null;if(CHV.call){clearInterval(CHV.call.iv);clearTimeout(CHV.call.to);CHV.call=null;}return o.apply(this,arguments);})(login);
 
 </script>
 </body>
