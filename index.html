@@ -2092,6 +2092,32 @@ body{background:#F7F8FA!important}
 .cvsw button svg{width:17px;height:17px}
 .cvsw button i{position:absolute;top:-3px;right:-2px;min-width:16px;height:16px;font-size:9.5px;box-shadow:0 0 0 2px #0B2545}
 @media(max-width:899px){.cvsw{flex:0 0 auto;margin:0 0 0 auto}.cvsw button{flex:0 0 auto}}
+/* Koordinasi responsif semua device + split screen */
+.mailp.duo .mh{flex-wrap:nowrap!important;gap:6px}
+.mailp.duo .mh #mailT{flex:1 1 auto!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:0!important}
+.mailp.duo .mh>button{order:0!important;margin-top:0!important;flex:none}
+.mailp.duo .cvsw{order:0!important;flex:none!important;margin:0 4px 0 auto!important}
+.mailp.duo .cvsw button{flex:none!important}
+.mailp.duo{height:min(860px,calc(100dvh - 48px))}
+.mailp.duo.cv-chat{width:min(560px,calc(100vw - 32px))}
+.mailp.duo.cv-email{width:min(820px,calc(100vw - 32px))}
+.mailp.duo.cv-split{width:min(1280px,calc(100vw - 48px))}
+.mailp.duo.cv-split .chatp{width:clamp(300px,38%,460px);min-width:0;flex:none}
+@media(min-width:1600px){.mailp.duo{height:min(940px,calc(100dvh - 64px))}.mailp.duo.cv-split{width:min(1480px,calc(100vw - 64px))}.mailp.duo.cv-chat{width:620px}}
+/* HP, tablet, & jendela split-screen: layar penuh */
+@media(max-width:1024px),(max-height:560px){
+ .mailp.duo:not(.min){inset:0!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;border-radius:0!important;border:0}
+ .mailp.duo .mrz,.mailp.duo .mrx,.mailp.duo .mry{display:none!important}
+ .mailp.duo .mh{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+}
+@media(max-height:560px){.mailp.duo .mh{padding-top:6px;padding-bottom:6px}}
+@media(max-width:420px){.mailp.duo .mh #mailT{font-size:14px}.mailp.duo .mh>button{width:30px;padding:0}.cvsw button{padding:6px 10px}}
+@media(max-width:340px){.mailp.duo .mh #mailT{display:none}}
+.mailp .chatp .chm{max-width:min(82%,560px)}
+.mailp .chatp{min-width:0!important;overflow:hidden}.mailp .chatp>*{min-width:0}
+.mailp .chpw select{min-width:0;width:100%;flex:1 1 0;text-overflow:ellipsis}
+.mailp .chh>*{min-width:0}.mailp .chh b,.mailp .chh small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){#mailT .mts{display:none}}
 </style>
 </head>
 <body>
@@ -6053,7 +6079,7 @@ function renderMail(){
  if(!ACC)return;const me=ME(),who=ACC.nama+" · "+RT[T()];
  if(MAIL.mode==="inbox"){
   const cnt=k=>k==="out"?0:k==="unread"?threadsFor(me).filter(p=>!trashed(p,me)&&unreadMsgs(p,me).length).length:k==="sched"?DATA.reduce((a,p)=>a+p.msgs.filter(m=>m.fromP===me&&m.sched&&!m.dlv).length,0):k==="draft"?DRAFTS.filter(d=>d.me===me).length:0;
-  $("#mailT").innerHTML=`Koordinasi — Chat &amp; Email`;
+  $("#mailT").innerHTML=`Koordinasi<span class="mts"> — Chat &amp; Email</span>`;
   $("#mailB").innerHTML=`<div class="mtools"><input class="inp" id="mq" type="search" placeholder="🔍 Cari email: nomor GONE, perihal, cabang, PPJA, atau isi pesan…" value="${esc(MAIL.q)}" autocomplete="off">
    <div class="fchips">${[["all","Kotak masuk"],["out","Kotak keluar"],["unread","Belum dibaca"],["sched","Terjadwal"],["draft","Draf"],["trash","Sampah"]].map(([k,l])=>{const n=cnt(k);return `<button class="fc ${MAIL.f===k?"on":""}" data-act="mf" data-f="${k}">${l}${n?` <i>${n}</i>`:""}</button>`;}).join("")}</div>
    <div class="mleg"><span><i class="lg unr"></i> Belum dibaca</span><span><i class="lg"></i> Sudah dibaca</span><span>${SV('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',14)} tandai dibaca / belum</span><span>⏱ sisa waktu koordinasi</span></div></div>
@@ -7635,7 +7661,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t)return;
  if(t.dataset&&t.dataset.chf&&t.files&&t.files[0]){const f=t.files[0];if(f.size>25*1024*1024){toast("Ukuran file maksimal 25 MB.");return;}const cap=(document.getElementById("chatIn")||{}).value||"";const ci=document.getElementById("chatIn");if(ci)ci.value="";
   if(t.dataset.chf==="img")chThumb(f,th=>chPush({kind:"img",name:f.name,size:f.size,thumb:th,txt:cap.trim()}));else chPush({kind:"doc",name:f.name,size:f.size,txt:cap.trim()});}});
 syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r&&$("#mailp").classList.contains("on"))chRender(false);}catch(_){}return r;})(syApply);
-addEventListener("resize",()=>{if($("#mailp")&&$("#mailp").classList.contains("on"))chSw();});
+addEventListener("resize",()=>{const m=$("#mailp");if(!m)return;const w=parseFloat(m.style.width),h=parseFloat(m.style.height);if(w>innerWidth-16)m.style.width=(innerWidth-16)+"px";if(h>innerHeight-16)m.style.height=(innerHeight-16)+"px";if(m.classList.contains("on"))chSw();});
 closeMail=(o=>function(){if(CHV.call)chEndCall();if(CHV.rec){clearInterval(CHV.rec.iv);if(CHV.rec.st)CHV.rec.st.getTracks().forEach(x=>x.stop());CHV.rec=null;}return o.apply(this,arguments);})(closeMail);
 login=(o=>function(){CHV.peer=null;CHV.q="";CHV.pick=false;CHV.acc=null;CHV.att=false;CHV.rec=null;if(CHV.call){clearInterval(CHV.call.iv);clearTimeout(CHV.call.to);CHV.call=null;}return o.apply(this,arguments);})(login);
 
