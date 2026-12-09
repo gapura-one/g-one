@@ -2149,6 +2149,35 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #docModal .dbar .btn{flex:none;padding:8px 12px;font-size:13px;white-space:nowrap}
 }
 #docModal .ds{display:none}@media(max-width:760px){#docModal .dl{display:none}#docModal .ds{display:inline}}
+/* push modern */
+.push.pm{background:#fff;border:0!important;border-radius:18px!important;padding:14px 14px 10px!important;box-shadow:0 12px 36px rgba(11,37,69,.18),0 0 0 1px rgba(11,37,69,.06)!important;width:360px;--pa:#D97706;--pb:#FFF4E5}
+.push.pm::before,.push.pm::after{display:none!important}
+.push.pm.ph-pend{--pa:#2563EB;--pb:#EAF1FF}.push.pm.ph-upd{--pa:#023E8D;--pb:#F2ECFF}
+.push.pm .pmh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.push.pm .pmi{width:38px;height:38px;border-radius:12px;background:var(--pb);color:var(--pa);display:grid;place-items:center;flex:none;animation:ring 1.3s ease-in-out 2}
+.push.pm .pmt{flex:1;min-width:0;line-height:1.2}
+.push.pm .pmt b{display:flex;align-items:center;gap:6px;font-size:15.5px;color:#0B2545;font-weight:800}
+.push.pm .pmt b i{font-style:normal;background:var(--pa);color:#fff;font-size:11px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center}
+.push.pm .pmt small{display:block;font-size:11.5px;color:#64748B;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.push.pm .px{position:static!important;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#94A3B8;padding:0!important}
+.push.pm .px:hover{background:#F1F5F9;color:#0B2545}
+.push.pm .pml{display:flex;flex-direction:column;gap:6px}
+.push.pm .pmr{display:block;width:100%;text-align:left;background:#F8FAFC;border:1px solid #EEF2F7;border-radius:12px;padding:9px 11px;cursor:pointer;transition:background .15s,transform .15s}
+.push.pm .pmr:hover{background:var(--pb);transform:translateY(-1px)}
+.push.pm .pmr .r1{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.push.pm .pmr .r1 b{font-size:12.5px;color:#0B2545;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.push.pm .pc{flex:none;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.push.pm .pc.s-late{background:#FDECEC;color:#C62828}.push.pm .pc.s-warn{background:#FFF4DB;color:#A15C00}.push.pm .pc.s-ok{background:#E8F6EE;color:#1E7A46}
+.push.pm .pmr .r2{display:block;font-size:12px;color:#475569;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.push.pm .pmr .tg{font-weight:700;color:var(--pa);margin-right:6px}
+.push.pm .pmr .tg::after{content:"·";margin-left:6px;color:#CBD5E1}
+.push.pm .pmf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:11px;color:#94A3B8}
+.push.pm .pmf span{display:inline-flex;align-items:center;gap:5px}
+.push.pm .pmf button{font-size:12px;font-weight:700;color:var(--pa);background:none;border:0;padding:4px 2px;cursor:pointer}
+@media(max-width:760px){.push.pm{width:auto}}
+.push.pm.on{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+.push.pm .pmr .tg{display:inline!important;text-align:left}.push.pm .pmr .r2{text-align:left}
+.push.pm .pmr .r2,.push.pm .pmr .tg{padding:0!important;margin-left:0!important;background:none!important}
 </style>
 </head>
 <body>
@@ -7731,6 +7760,26 @@ syApply=(o=>function(){const r=o.apply(this,arguments);try{if(r){renderBell();if
 /* HP/tablet: tombol kembali ala WA, sembunyikan ☰ — ⤢ ✕ */
 (()=>{const h=document.querySelector("#mailp .mh");if(!h||h.querySelector(".mbk"))return;const b=document.createElement("button");b.className="mbk";b.dataset.act="mailClose";b.title="Kembali";b.setAttribute("aria-label","Kembali");
  b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';h.insertBefore(b,h.firstChild);})();
+/* ===== Notifikasi push gaya modern: ringkas ===== */
+function pChip(s){s=String(s||"");const BL={jan:0,feb:1,mar:2,apr:3,mei:4,jun:5,jul:6,agu:7,agt:7,sep:8,okt:9,nov:10,des:11};
+ const m=s.match(/lewat batas\s+(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/i);
+ if(m){const d=new Date(+m[3],BL[m[2].toLowerCase()]??0,+m[1]),n=Math.max(0,Math.floor((Date.now()-d)/864e5));return {c:"late",t:n<1?"Lewat hari ini":`Lewat ${n} hr`};}
+ if(/lewat/i.test(s))return {c:"late",t:"Lewat batas"};
+ const h=s.match(/sisa\s+(\d+)\s+jam/i);if(h)return {c:"warn",t:`Sisa ${h[1]} jam`};
+ const d=s.match(/sisa\s+(\d+)\s+hari/i);if(d)return {c:+d[1]<=1?"warn":"ok",t:`Sisa ${d[1]} hr`};
+ return {c:"ok",t:s.replace(/^batas pengaju\s*/i,"").slice(0,22)};}
+renderPush=(o=>function(){const ph=NOTIF.phase;if(ph==="info")return o.apply(this,arguments);
+ const el=$("#push"),{P,FU,UP}=notifItems(),L=ph==="pend"?P:ph==="upd"?UP:FU;
+ const C={pend:["Perlu tindakan","Menunggu tindakan Anda",'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'],
+  upd:["Update berkas","Direvisi PPJA setelah rilis",'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'],
+  fu:["Follow up","Lewat target — segera ditindaklanjuti",'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>']}[ph]||["Notifikasi","",""];
+ const tag=t=>{t=String(t||"").replace(/^Follow up\s+/i,"");const a=t.split(" — ");return a[0].length<=28?a[0]:a[0].slice(0,26)+"…";};
+ el.className="push";void el.offsetWidth;el.className="push on pm ph-"+ph;
+ el.innerHTML=`<div class="pmh"><span class="pmi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${C[2]}</svg></span>
+ <div class="pmt"><b>${C[0]} <i>${L.length}</i></b><small>${C[1]}</small></div><button class="px" data-act="pushX" title="Tutup" aria-label="Tutup">✕</button></div>
+ <div class="pml">${L.slice(0,3).map((x,i)=>{const c=pChip(x.s);return `<button class="pmr" data-act="nGo" data-ph="${ph}" data-i="${i}"><span class="r1"><b>${esc(regNo(x.p.id))}</b><span class="pc s-${c.c}">${esc(c.t)}</span></span><span class="r2"><span class="tg">${esc(tag(x.t))}</span>${esc(String(x.p.perihal||"").toLowerCase().replace(/(^|\s)(\S)/g,(a,b,c)=>b+c.toUpperCase()))}</span></button>`;}).join("")}</div>
+ <div class="pmf"><span title="Notifikasi juga dikirim ke ${esc(ACC.email)} · diulang tiap ${NOTIF.iv} menit"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg> Terkirim ke email</span><button data-act="notifPanel">${L.length>3?`Lihat semua (${L.length})`:"Lihat semua"} →</button></div>`;
+ positionPush();})(renderPush);
 
 </script>
 </body>
