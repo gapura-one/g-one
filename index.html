@@ -2227,6 +2227,13 @@ html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #npanel .npr .r2 .tg,#npanel .npr .r2>span{display:inline!important;padding:0!important;margin-left:0!important;background:none!important}
 #npanel .nph b{font-family:inherit!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
 @media(max-width:760px){#npanel.npm2{bottom:auto!important;height:auto!important;max-height:calc(100dvh - 190px)}#npanel.npm2 .npb{max-height:none;flex:1}}
+/* lembar landscape pas 1 A4 */
+#docPages .page.lx{width:1123px!important;height:794px!important;min-height:794px!important;max-height:794px!important;padding:30px 40px 48px!important;overflow:hidden!important;box-sizing:border-box}
+#docPages .page.lx>.lxi{width:100%;transform-origin:0 0}
+#docPages .page.lx>.lxi>*{max-width:100%}
+@media print{
+ #docPages .page.lx{width:297mm!important;height:210mm!important;min-height:210mm!important;max-height:210mm!important;page:land;break-inside:avoid;page-break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -7860,6 +7867,16 @@ renderNP=function(){
  <div class="npb">${body}${NOTIF.tab!=="mail"&&T()==="sa"?`<details class="npset"><summary>Atur interval pengingat</summary>${ivCtl()}</details>`:""}</div>`;
  el.classList.add("on","npm2");positionPush();
 };
+/* ===== Unduh semua: setiap dokumen 1 lembar A4 landscape, utuh & terbaca ===== */
+function docLand(){const P=document.getElementById("docPages");if(!P)return;
+ P.querySelectorAll(".page").forEach(pg=>{pg.style.zoom="";let inn=pg.querySelector(":scope>.lxi");
+  if(!inn){inn=document.createElement("div");inn.className="lxi";while(pg.firstChild)inn.appendChild(pg.firstChild);pg.appendChild(inn);}
+  pg.classList.add("land","lx");inn.style.zoom="";
+  const cs=getComputedStyle(pg),avH=794-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),avW=1123-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const h=inn.scrollHeight,w=inn.scrollWidth,s=Math.min(1,avH/h,avW/w);if(s<1)inn.style.zoom=String(Math.floor(s*1000)/1000);});
+ docFit();}
+docAll=(o=>function(p){const r=o.apply(this,arguments);try{const M=document.getElementById("docModal");if(M&&M.classList.contains("on")){M.classList.add("dall");requestAnimationFrame(()=>requestAnimationFrame(docLand));}}catch(_){}return r;})(docAll);
+openDoc=(o=>function(){const M=document.getElementById("docModal");if(M)M.classList.remove("dall");return o.apply(this,arguments);})(openDoc);
 
 </script>
 </body>
